@@ -1,0 +1,42 @@
+# Traducción Wazuh: regla 100003 (y agrupador 100016) en detections/wazuh-rules/local_rules.xml
+# Caso malicioso: detections/test-cases/t1547_001_registry_run_key.json (evento 2)
+# Caso benigno:   detections/test-cases/phase4_benign_contrast_cases.json (BENIGN-T1547.001)
+title: Persistencia mediante valor escrito en claves Run o RunOnce del registro
+id: 247377e4-5a23-406d-82d5-80e3990e6ff6
+status: experimental
+description: |
+    Detecta la escritura de un valor no vacío en una clave de autoarranque del registro
+    (CurrentVersion\Run, RunOnce, RunOnceEx, RunServices, RunServicesOnce o
+    Policies\Explorer\Run, tanto en HKLM como en HKU), que hace que un programa se ejecute
+    en cada inicio de sesión. Es independiente del proceso que escribe (reg.exe, PowerShell,
+    la API del registro o un binario propio) y exige el separador final para no confundir
+    estas claves con rutas parecidas como Explorer\StartupApproved\Run.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        EventType: SetValue
+        TargetObject|contains:
+            - '\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Microsoft\Windows\CurrentVersion\RunOnce\'
+            - '\Microsoft\Windows\CurrentVersion\RunOnceEx\'
+            - '\Microsoft\Windows\CurrentVersion\RunServices\'
+            - '\Microsoft\Windows\CurrentVersion\RunServicesOnce\'
+            - '\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run\'
+    filter_empty:
+        Details:
+            - '(Empty)'
+            - ''
+    condition: selection and not filter_empty
+falsepositives:
+    - Instaladores y actualizadores legítimos que registran su arranque automático (navegadores, clientes de sincronización, herramientas de seguridad); se calibran en la Fase 5 por ruta completa del proceso, clave y valor.
+level: medium

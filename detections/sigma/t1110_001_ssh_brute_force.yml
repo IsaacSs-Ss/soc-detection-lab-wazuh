@@ -1,0 +1,64 @@
+# Archivo con dos documentos YAML según la especificación de correlaciones de Sigma:
+#   1. Regla base: cada fallo de autenticación SSH (evento individual, nivel bajo).
+#   2. Regla de correlación event_count: 6 o más fallos desde la misma IP en 60 segundos.
+# Traducción Wazuh: 100005 (usuarios inexistentes, lista de la regla nativa 5710) y
+# 100015 (usuarios válidos, lista de la regla nativa 5760) en detections/wazuh-rules/local_rules.xml.
+# Caso malicioso: detections/test-cases/t1110_001_ssh_bruteforce.json (16 eventos en una sesión)
+# Caso benigno:   detections/test-cases/phase4_benign_contrast_cases.json (BENIGN-T1110.001)
+title: Fallo de autenticación SSH
+id: ffbb5f24-1337-45db-9f0b-70e104349c30
+name: ssh_authentication_failure
+status: experimental
+description: |
+    Cada intento de inicio de sesión SSH rechazado: usuario inexistente o contraseña incorrecta
+    para un usuario válido. Por sí solo es ruido operativo; se usa como base de la regla de
+    correlación de fuerza bruta.
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: linux
+    service: sshd
+detection:
+    keywords:
+        - 'Invalid user '
+        - 'Failed password for '
+        - 'Failed keyboard-interactive/pam for '
+    condition: keywords
+falsepositives:
+    - Errores humanos aislados al escribir el usuario o la contraseña.
+level: low
+---
+title: Fuerza bruta de contraseñas SSH desde una misma IP
+id: 12f2a475-11f0-4e0e-b3a2-e8bc250a10dc
+status: experimental
+description: |
+    Correlación temporal: 6 o más fallos de autenticación SSH desde la misma IP de origen en
+    60 segundos, contra usuarios inexistentes o válidos. Un usuario legítimo que se equivoca
+    genera uno o dos fallos aislados; una herramienta de adivinación de contraseñas genera
+    ráfagas. Se cuentan eventos de log, no intentos: con usuario inexistente sshd escribe dos
+    líneas por intento (Invalid user y Failed password).
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+    - https://sigmahq.io/sigma-specification/specification/sigma-correlation-rules-specification.html
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - ssh_authentication_failure
+    group-by:
+        - src_ip
+    timespan: 60s
+    condition:
+        gte: 6
+falsepositives:
+    - Escáneres de vulnerabilidades autorizados y herramientas de automatización con credenciales caducadas; se excluyen en la Fase 5 por IP de origen documentada.
+level: medium

@@ -1,0 +1,73 @@
+# Archivo con dos reglas Sigma (dos documentos YAML) para la misma técnica, porque cada regla
+# Sigma admite una sola fuente de logs:
+#   1. Creación con schtasks.exe (Sysmon EID 1)  -> regla Wazuh 100004
+#   2. Registro de la tarea (Security 4698)       -> regla Wazuh 100014
+# Casos maliciosos: detections/test-cases/t1053_005_scheduled_task.json (eventos 1 y 4)
+# Casos benignos:   detections/test-cases/phase4_benign_contrast_cases.json (BENIGN-T1053.005 y BENIGN-T1053.005-4698)
+title: Tarea programada creada con schtasks que ejecuta un intérprete o un archivo en ruta escribible
+id: 38c90e39-4b8b-4db1-b5e0-fe251790993f
+status: experimental
+description: |
+    Detecta schtasks.exe (incluso renombrado, por OriginalFileName) creando una tarea (/create)
+    cuya acción (/tr) ejecuta un intérprete o LOLBin (PowerShell, cmd, mshta, wscript, cscript,
+    rundll32, regsvr32, certutil, bitsadmin) o un archivo situado en una ruta escribible por el
+    usuario (Temp, AppData, Users\Public, ProgramData, PerfLogs o sus variables de entorno sin
+    expandir). Crear tareas es administración normal; lo anómalo es la acción programada.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/windows/win32/taskschd/schtasks
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\schtasks.exe'
+        - OriginalFileName: 'schtasks.exe'
+    selection_create:
+        CommandLine|re|i: '\s[-/]create\b'
+    # Acción de /tr: ruta escribible por el usuario o intérprete precedido de espacio, comilla o barra
+    # (así la extensión .cmd de un script no se confunde con cmd.exe).
+    selection_action:
+        CommandLine|re|i: '\s[-/]tr\s+["'']?(?:[^/]*?(?:\\(?:Temp|AppData|Users\\Public|ProgramData|PerfLogs)\\|%(?:TEMP|TMP|APPDATA|LOCALAPPDATA|PUBLIC|PROGRAMDATA)%)|(?:[^/]*?[\s"''\\])?(?:powershell|pwsh|cmd|mshta|wscript|cscript|rundll32|regsvr32|certutil|bitsadmin)(?:\.exe)?\b)'
+    condition: all of selection_*
+falsepositives:
+    - Scripts de administración que programan tareas en PowerShell o desde ProgramData (agentes de gestión, inventario); se calibran en la Fase 5 por nombre de tarea, proceso padre y ruta completa de la acción.
+level: medium
+---
+title: Tarea programada registrada con acción en intérprete o ruta escribible (Security 4698)
+id: 809e6e41-d8a2-49c7-b1ff-b1a4e1dae572
+status: experimental
+description: |
+    Complemento de la regla anterior sobre el evento 4698 del registro de seguridad, que
+    contiene la definición XML completa de la tarea. Cubre tareas creadas sin schtasks.exe
+    (Register-ScheduledTask, la interfaz COM del Programador de tareas o importación de XML)
+    cuando su Command o Arguments apuntan a un intérprete o a una ruta escribible por el
+    usuario. Requiere la auditoría "Other Object Access Events" habilitada en el endpoint.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4698
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        TaskContent|re|i: '<(?:Command|Arguments)>(?:[^<]*?(?:\\(?:Temp|AppData|Users\\Public|ProgramData|PerfLogs)\\|%(?:TEMP|TMP|APPDATA|LOCALAPPDATA|PUBLIC|PROGRAMDATA)%)|(?:[^<]*?[\s"''\\])?(?:powershell|pwsh|cmd|mshta|wscript|cscript|rundll32|regsvr32|certutil|bitsadmin)(?:\.exe)?\b)'
+    condition: selection
+falsepositives:
+    - Software legítimo que registra tareas con PowerShell o desde ProgramData; las tareas del sistema que llaman a binarios de System32 (por ejemplo sc.exe) no coinciden.
+level: medium
