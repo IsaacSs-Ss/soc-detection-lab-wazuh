@@ -1,0 +1,328 @@
+[
+  {
+    "timestamp": "2026-11-30T19:15:24.487+0000",
+    "rule": {
+      "level": 15,
+      "description": "Executable file dropped in folder commonly used by malware",
+      "id": "92213",
+      "mitre": {
+        "id": [
+          "T1105"
+        ],
+        "tactic": [
+          "Command and Control"
+        ],
+        "technique": [
+          "Ingress Tool Transfer"
+        ]
+      },
+      "firedtimes": 3,
+      "mail": true,
+      "groups": [
+        "sysmon",
+        "sysmon_eid11_detections",
+        "windows"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066124.2565746",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"11\",\"version\":\"2\",\"level\":\"4\",\"task\":\"11\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:23.0472414Z\",\"eventRecordID\":\"2753\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"File created:\\r\\nRuleName: FileCreate_Temp_Cmd\\r\\nUtcTime: 2026-11-30 19:15:23.046\\r\\nProcessGuid: {527729bb-e338-6b08-a800-000000000600}\\r\\nProcessId: 9012\\r\\nImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nTargetFilename: C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd\\r\\nCreationUtcTime: 2026-11-30 19:15:23.046\\r\\nUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"ruleName\":\"FileCreate_Temp_Cmd\",\"utcTime\":\"2026-11-30 19:15:23.046\",\"processGuid\":\"{527729bb-e338-6b08-a800-000000000600}\",\"processId\":\"9012\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"targetFilename\":\"C:\\\\\\\\Users\\\\\\\\corp_user\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\soc_atomic_t1053.cmd\",\"creationUtcTime\":\"2026-11-30 19:15:23.046\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Sysmon",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "eventID": "11",
+          "version": "2",
+          "level": "4",
+          "task": "11",
+          "opcode": "0",
+          "keywords": "0x8000000000000000",
+          "systemTime": "2026-11-30T19:15:23.0472414Z",
+          "eventRecordID": "2753",
+          "processID": "5140",
+          "threadID": "4856",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "INFORMATION",
+          "message": "\"File created:\r\nRuleName: FileCreate_Temp_Cmd\r\nUtcTime: 2026-11-30 19:15:23.046\r\nProcessGuid: {527729bb-e338-6b08-a800-000000000600}\r\nProcessId: 9012\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nTargetFilename: C:\\Users\\corp_user\\AppData\\Local\\Temp\\soc_atomic_t1053.cmd\r\nCreationUtcTime: 2026-11-30 19:15:23.046\r\nUser: WIN11-SOC-01\\corp_user\""
+        },
+        "eventdata": {
+          "ruleName": "FileCreate_Temp_Cmd",
+          "utcTime": "2026-11-30 19:15:23.046",
+          "processGuid": "{527729bb-e338-6b08-a800-000000000600}",
+          "processId": "9012",
+          "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "targetFilename": "C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd",
+          "creationUtcTime": "2026-11-30 19:15:23.046",
+          "user": "WIN11-SOC-01\\\\corp_user"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:24.504+0000",
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066124.2565746",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:23.1067326Z\",\"eventRecordID\":\"2754\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process Create:\\r\\nRuleName: -\\r\\nUtcTime: 2026-11-30 19:15:23.095\\r\\nProcessGuid: {527729bb-cb4b-6b0d-3005-000000000600}\\r\\nProcessId: 9552\\r\\nImage: C:\\\\Windows\\\\System32\\\\schtasks.exe\\r\\nFileVersion: 10.0.26100.6725 (WinBuild.160101.0800)\\r\\nDescription: Task Scheduler Configuration Tool\\r\\nProduct: Microsoft® Windows® Operating System\\r\\nCompany: Microsoft Corporation\\r\\nOriginalFileName: schtasks.exe\\r\\nCommandLine: \\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\"C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd\\\" /sc DAILY /st 23:59 /f\\r\\nCurrentDirectory: C:\\\\WINDOWS\\\\system32\\\\\\r\\nUser: WIN11-SOC-01\\\\corp_user\\r\\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\\r\\nLogonId: 0x4FDC7\\r\\nTerminalSessionId: 1\\r\\nIntegrityLevel: High\\r\\nHashes: SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\\r\\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\\r\\nParentProcessId: 9012\\r\\nParentImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nParentCommandLine: \\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" \\r\\nParentUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"utcTime\":\"2026-11-30 19:15:23.095\",\"processGuid\":\"{527729bb-cb4b-6b0d-3005-000000000600}\",\"processId\":\"9552\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\schtasks.exe\",\"fileVersion\":\"10.0.26100.6725 (WinBuild.160101.0800)\",\"description\":\"Task Scheduler Configuration Tool\",\"product\":\"Microsoft® Windows® Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"schtasks.exe\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\schtasks.exe\\\\\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\\\\\"C:\\\\\\\\Users\\\\\\\\corp_user\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\soc_atomic_t1053.cmd\\\\\\\" /sc DAILY /st 23:59 /f\",\"currentDirectory\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\",\"logonGuid\":\"{527729bb-e300-6b08-c7fd-040000000000}\",\"logonId\":\"0x4fdc7\",\"terminalSessionId\":\"1\",\"integrityLevel\":\"High\",\"hashes\":\"SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\",\"parentProcessGuid\":\"{527729bb-e338-6b08-a800-000000000600}\",\"parentProcessId\":\"9012\",\"parentImage\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"parentCommandLine\":\"\\\\\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\\\\\"\",\"parentUser\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Sysmon",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "eventID": "1",
+          "version": "5",
+          "level": "4",
+          "task": "1",
+          "opcode": "0",
+          "keywords": "0x8000000000000000",
+          "systemTime": "2026-11-30T19:15:23.1067326Z",
+          "eventRecordID": "2754",
+          "processID": "5140",
+          "threadID": "4856",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "INFORMATION",
+          "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-11-30 19:15:23.095\r\nProcessGuid: {527729bb-cb4b-6b0d-3005-000000000600}\r\nProcessId: 9552\r\nImage: C:\\Windows\\System32\\schtasks.exe\r\nFileVersion: 10.0.26100.6725 (WinBuild.160101.0800)\r\nDescription: Task Scheduler Configuration Tool\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: schtasks.exe\r\nCommandLine: \"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn SOCLab_Atomic_T1053_005 /tr \"C:\\Users\\corp_user\\AppData\\Local\\Temp\\soc_atomic_t1053.cmd\" /sc DAILY /st 23:59 /f\r\nCurrentDirectory: C:\\WINDOWS\\system32\\\r\nUser: WIN11-SOC-01\\corp_user\r\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\r\nLogonId: 0x4FDC7\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\r\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\r\nParentProcessId: 9012\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \r\nParentUser: WIN11-SOC-01\\corp_user\""
+        },
+        "eventdata": {
+          "utcTime": "2026-11-30 19:15:23.095",
+          "processGuid": "{527729bb-cb4b-6b0d-3005-000000000600}",
+          "processId": "9552",
+          "image": "C:\\\\Windows\\\\System32\\\\schtasks.exe",
+          "fileVersion": "10.0.26100.6725 (WinBuild.160101.0800)",
+          "description": "Task Scheduler Configuration Tool",
+          "product": "Microsoft® Windows® Operating System",
+          "company": "Microsoft Corporation",
+          "originalFileName": "schtasks.exe",
+          "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\"C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd\\\" /sc DAILY /st 23:59 /f",
+          "currentDirectory": "C:\\\\WINDOWS\\\\system32\\\\",
+          "user": "WIN11-SOC-01\\\\corp_user",
+          "logonGuid": "{527729bb-e300-6b08-c7fd-040000000000}",
+          "logonId": "0x4fdc7",
+          "terminalSessionId": "1",
+          "integrityLevel": "High",
+          "hashes": "SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D",
+          "parentProcessGuid": "{527729bb-e338-6b08-a800-000000000600}",
+          "parentProcessId": "9012",
+          "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "parentCommandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\"",
+          "parentUser": "WIN11-SOC-01\\\\corp_user"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:24.551+0000",
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066124.2568578",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"11\",\"version\":\"2\",\"level\":\"4\",\"task\":\"11\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:23.1337124Z\",\"eventRecordID\":\"2755\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"File created:\\r\\nRuleName: Sysmon_EID11_FileCreate_Include\\r\\nUtcTime: 2026-11-30 19:15:23.133\\r\\nProcessGuid: {527729bb-e2f9-6b08-1b00-000000000600}\\r\\nProcessId: 1336\\r\\nImage: C:\\\\WINDOWS\\\\system32\\\\svchost.exe\\r\\nTargetFilename: C:\\\\Windows\\\\System32\\\\Tasks\\\\SOCLab_Atomic_T1053_005\\r\\nCreationUtcTime: 2026-11-30 19:15:23.133\\r\\nUser: NT AUTHORITY\\\\SYSTEM\\\"\"},\"eventdata\":{\"ruleName\":\"Sysmon_EID11_FileCreate_Include\",\"utcTime\":\"2026-11-30 19:15:23.133\",\"processGuid\":\"{527729bb-e2f9-6b08-1b00-000000000600}\",\"processId\":\"1336\",\"image\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\svchost.exe\",\"targetFilename\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\Tasks\\\\\\\\SOCLab_Atomic_T1053_005\",\"creationUtcTime\":\"2026-11-30 19:15:23.133\",\"user\":\"NT AUTHORITY\\\\\\\\SYSTEM\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Sysmon",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "eventID": "11",
+          "version": "2",
+          "level": "4",
+          "task": "11",
+          "opcode": "0",
+          "keywords": "0x8000000000000000",
+          "systemTime": "2026-11-30T19:15:23.1337124Z",
+          "eventRecordID": "2755",
+          "processID": "5140",
+          "threadID": "4856",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "INFORMATION",
+          "message": "\"File created:\r\nRuleName: Sysmon_EID11_FileCreate_Include\r\nUtcTime: 2026-11-30 19:15:23.133\r\nProcessGuid: {527729bb-e2f9-6b08-1b00-000000000600}\r\nProcessId: 1336\r\nImage: C:\\WINDOWS\\system32\\svchost.exe\r\nTargetFilename: C:\\Windows\\System32\\Tasks\\SOCLab_Atomic_T1053_005\r\nCreationUtcTime: 2026-11-30 19:15:23.133\r\nUser: NT AUTHORITY\\SYSTEM\""
+        },
+        "eventdata": {
+          "ruleName": "Sysmon_EID11_FileCreate_Include",
+          "utcTime": "2026-11-30 19:15:23.133",
+          "processGuid": "{527729bb-e2f9-6b08-1b00-000000000600}",
+          "processId": "1336",
+          "image": "C:\\\\WINDOWS\\\\system32\\\\svchost.exe",
+          "targetFilename": "C:\\\\Windows\\\\System32\\\\Tasks\\\\SOCLab_Atomic_T1053_005",
+          "creationUtcTime": "2026-11-30 19:15:23.133",
+          "user": "NT AUTHORITY\\\\SYSTEM"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:24.568+0000",
+    "rule": {
+      "level": 3,
+      "description": "A process was created.",
+      "id": "67027",
+      "firedtimes": 302,
+      "mail": false,
+      "groups": [
+        "windows",
+        " WEF"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066124.2575363",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4688\",\"version\":\"2\",\"level\":\"0\",\"task\":\"13312\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-11-30T19:15:23.0960568Z\",\"eventRecordID\":\"16531\",\"processID\":\"4\",\"threadID\":\"3056\",\"channel\":\"Security\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Se creó un nuevo proceso.\\r\\n\\r\\nFirmante creador:\\r\\n\\tIdentificador de seguridad:\\t\\tS-1-5-21-3623811015-3361044348-30300820-1001\\r\\n\\tNombre de cuenta:\\t\\tcorp_user\\r\\n\\tDominio de cuenta:\\t\\tWIN11-SOC-01\\r\\n\\tIdentificador de inicio de sesión:\\t\\t0x4FDC7\\r\\n\\r\\nFirmante de destino:\\r\\n\\tIdentificador de seguridad:\\t\\tS-1-0-0\\r\\n\\tNombre de cuenta:\\t\\t-\\r\\n\\tDominio de cuenta:\\t\\t-\\r\\n\\tIdentificador de inicio de sesión:\\t\\t0x0\\r\\n\\r\\nInformación de proceso:\\r\\n\\tIdentificador del nuevo proceso:\\t\\t0x2550\\r\\n\\tNombre del nuevo proceso:\\tC:\\\\Windows\\\\System32\\\\schtasks.exe\\r\\n\\tTipo de elevación de token:\\tTokenElevationTypeFull (2)\\r\\n\\tEtiqueta obligatoria:\\t\\tS-1-16-12288\\r\\n\\tIdentificador del proceso creador:\\t0x2334\\r\\n\\tNombre del proceso creador:\\tC:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\n\\tLínea de comandos de proceso:\\t\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\"C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd\\\" /sc DAILY /st 23:59 /f\\r\\n\\r\\nEl tipo de elevación de token indica el tipo de token que se asignó al nuevo proceso de acuerdo con la directiva Control de cuentas de usuario.\\r\\n\\r\\nEl tipo 1 es un token completo sin privilegios quitados ni grupos deshabilitados. Solo se usa un token completo si Control de cuentas de usuario está deshabilitado o si el usuario es la cuenta predefinida Administrador o una cuenta de servicio.\\r\\n\\r\\nEl tipo 2 es un token elevado sin privilegios quitados ni grupos deshabilitados. Se usa un token elevado cuando Control de cuentas de usuario está habilitado y el usuario elige iniciar el programa mediante Ejecutar como administrador. También se usa un token elevado cuando se configura una aplicación para que siempre requiera un privilegio administrativo o para que siempre requiera el máximo privilegio y el usuario pertenece al grupo Administradores.\\r\\n\\r\\nEl tipo 3 es un token limitado con los privilegios administrativos quitados y los grupos administrativos deshabilitados. El token limitado se usa cuando Control de cuentas de usuario está habilitado, la aplicación no requiere un privilegio administrativo y el usuario no elige iniciar el programa mediante Ejecutar como administrador.\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-21-3623811015-3361044348-30300820-1001\",\"subjectUserName\":\"corp_user\",\"subjectDomainName\":\"WIN11-SOC-01\",\"subjectLogonId\":\"0x4fdc7\",\"newProcessId\":\"0x2550\",\"newProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\schtasks.exe\",\"tokenElevationType\":\"%%1937\",\"processId\":\"0x2334\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\schtasks.exe\\\\\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\\\\\"C:\\\\\\\\Users\\\\\\\\corp_user\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\soc_atomic_t1053.cmd\\\\\\\" /sc DAILY /st 23:59 /f\",\"targetUserSid\":\"S-1-0-0\",\"targetLogonId\":\"0x0\",\"parentProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"mandatoryLabel\":\"S-1-16-12288\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "eventID": "4688",
+          "version": "2",
+          "level": "0",
+          "task": "13312",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2026-11-30T19:15:23.0960568Z",
+          "eventRecordID": "16531",
+          "processID": "4",
+          "threadID": "3056",
+          "channel": "Security",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"Se creó un nuevo proceso.\r\n\r\nFirmante creador:\r\n\tIdentificador de seguridad:\t\tS-1-5-21-3623811015-3361044348-30300820-1001\r\n\tNombre de cuenta:\t\tcorp_user\r\n\tDominio de cuenta:\t\tWIN11-SOC-01\r\n\tIdentificador de inicio de sesión:\t\t0x4FDC7\r\n\r\nFirmante de destino:\r\n\tIdentificador de seguridad:\t\tS-1-0-0\r\n\tNombre de cuenta:\t\t-\r\n\tDominio de cuenta:\t\t-\r\n\tIdentificador de inicio de sesión:\t\t0x0\r\n\r\nInformación de proceso:\r\n\tIdentificador del nuevo proceso:\t\t0x2550\r\n\tNombre del nuevo proceso:\tC:\\Windows\\System32\\schtasks.exe\r\n\tTipo de elevación de token:\tTokenElevationTypeFull (2)\r\n\tEtiqueta obligatoria:\t\tS-1-16-12288\r\n\tIdentificador del proceso creador:\t0x2334\r\n\tNombre del proceso creador:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tLínea de comandos de proceso:\t\"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn SOCLab_Atomic_T1053_005 /tr \"C:\\Users\\corp_user\\AppData\\Local\\Temp\\soc_atomic_t1053.cmd\" /sc DAILY /st 23:59 /f\r\n\r\nEl tipo de elevación de token indica el tipo de token que se asignó al nuevo proceso de acuerdo con la directiva Control de cuentas de usuario.\r\n\r\nEl tipo 1 es un token completo sin privilegios quitados ni grupos deshabilitados. Solo se usa un token completo si Control de cuentas de usuario está deshabilitado o si el usuario es la cuenta predefinida Administrador o una cuenta de servicio.\r\n\r\nEl tipo 2 es un token elevado sin privilegios quitados ni grupos deshabilitados. Se usa un token elevado cuando Control de cuentas de usuario está habilitado y el usuario elige iniciar el programa mediante Ejecutar como administrador. También se usa un token elevado cuando se configura una aplicación para que siempre requiera un privilegio administrativo o para que siempre requiera el máximo privilegio y el usuario pertenece al grupo Administradores.\r\n\r\nEl tipo 3 es un token limitado con los privilegios administrativos quitados y los grupos administrativos deshabilitados. El token limitado se usa cuando Control de cuentas de usuario está habilitado, la aplicación no requiere un privilegio administrativo y el usuario no elige iniciar el programa mediante Ejecutar como administrador.\""
+        },
+        "eventdata": {
+          "subjectUserSid": "S-1-5-21-3623811015-3361044348-30300820-1001",
+          "subjectUserName": "corp_user",
+          "subjectDomainName": "WIN11-SOC-01",
+          "subjectLogonId": "0x4fdc7",
+          "newProcessId": "0x2550",
+          "newProcessName": "C:\\\\Windows\\\\System32\\\\schtasks.exe",
+          "tokenElevationType": "%%1937",
+          "processId": "0x2334",
+          "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLab_Atomic_T1053_005 /tr \\\"C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd\\\" /sc DAILY /st 23:59 /f",
+          "targetUserSid": "S-1-0-0",
+          "targetLogonId": "0x0",
+          "parentProcessName": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "mandatoryLabel": "S-1-16-12288"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:24.584+0000",
+    "rule": {
+      "level": 4,
+      "description": "A scheduled task was created",
+      "id": "60228",
+      "mitre": {
+        "id": [
+          "T1053"
+        ],
+        "tactic": [
+          "Execution",
+          "Persistence",
+          "Privilege Escalation"
+        ],
+        "technique": [
+          "Scheduled Task/Job"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "windows",
+        "windows_security",
+        "ipsec"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066124.2582347",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4698\",\"version\":\"1\",\"level\":\"0\",\"task\":\"12804\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-11-30T19:15:23.1590381Z\",\"eventRecordID\":\"16532\",\"processID\":\"820\",\"threadID\":\"5668\",\"channel\":\"Security\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Se creó una tarea programada.\\r\\n\\r\\nSujeto:\\r\\n\\tId. de seguridad:\\t\\tS-1-5-21-3623811015-3361044348-30300820-1001\\r\\n\\tNombre de cuenta:\\t\\tcorp_user\\r\\n\\tDominio de cuenta:\\t\\tWIN11-SOC-01\\r\\n\\tId. de inicio de sesión:\\t\\t0x4FDC7\\r\\n\\r\\nInformación de la tarea:\\r\\n\\tNombre de la tarea: \\t\\t\\\\SOCLab_Atomic_T1053_005\\r\\n\\tContenido de la tarea: \\t\\t<?xml version=\\\"1.0\\\" encoding=\\\"UTF-16\\\"?>\\r\\n<Task version=\\\"1.2\\\" xmlns=\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\">\\r\\n  <RegistrationInfo>\\r\\n    <Date>2026-11-30T13:15:23</Date>\\r\\n    <Author>WIN11-SOC-01\\\\corp_user</Author>\\r\\n    <URI>\\\\SOCLab_Atomic_T1053_005</URI>\\r\\n  </RegistrationInfo>\\r\\n  <Triggers>\\r\\n    <CalendarTrigger>\\r\\n      <StartBoundary>2026-11-30T23:59:00</StartBoundary>\\r\\n      <Enabled>true</Enabled>\\r\\n      <ScheduleByDay>\\r\\n        <DaysInterval>1</DaysInterval>\\r\\n      </ScheduleByDay>\\r\\n    </CalendarTrigger>\\r\\n  </Triggers>\\r\\n  <Settings>\\r\\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\\r\\n    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>\\r\\n    <AllowHardTerminate>true</AllowHardTerminate>\\r\\n    <StartWhenAvailable>false</StartWhenAvailable>\\r\\n    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>\\r\\n    <IdleSettings>\\r\\n      <Duration>PT10M</Duration>\\r\\n      <WaitTimeout>PT1H</WaitTimeout>\\r\\n      <StopOnIdleEnd>true</StopOnIdleEnd>\\r\\n      <RestartOnIdle>false</RestartOnIdle>\\r\\n    </IdleSettings>\\r\\n    <AllowStartOnDemand>true</AllowStartOnDemand>\\r\\n    <Enabled>true</Enabled>\\r\\n    <Hidden>false</Hidden>\\r\\n    <RunOnlyIfIdle>false</RunOnlyIfIdle>\\r\\n    <WakeToRun>false</WakeToRun>\\r\\n    <ExecutionTimeLimit>PT72H</ExecutionTimeLimit>\\r\\n    <Priority>7</Priority>\\r\\n  </Settings>\\r\\n  <Actions Context=\\\"Author\\\">\\r\\n    <Exec>\\r\\n      <Command>C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd</Command>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n  <Principals>\\r\\n    <Principal id=\\\"Author\\\">\\r\\n      <UserId>WIN11-SOC-01\\\\corp_user</UserId>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n      <RunLevel>LeastPrivilege</RunLevel>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n</Task>\\r\\n\\r\\nOtro tipo de información:\\r\\n\\tProcessCreationTime: \\t\\t1688849860265264\\r\\n\\tClientProcessId: \\t\\t\\t9552\\r\\n\\tParentProcessId: \\t\\t\\t9012\\r\\n\\tFQDN: \\t\\t0\\r\\n\\t\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-21-3623811015-3361044348-30300820-1001\",\"subjectUserName\":\"corp_user\",\"subjectDomainName\":\"WIN11-SOC-01\",\"subjectLogonId\":\"0x4fdc7\",\"taskName\":\"\\\\\\\\SOCLab_Atomic_T1053_005\",\"taskContent\":\"&lt;?xml version=\\\\\\\"1.0\\\\\\\" encoding=\\\\\\\"UTF-16\\\\\\\"?&gt;  &lt;Task version=\\\\\\\"1.2\\\\\\\" xmlns=\\\\\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\\\\\"&gt;    &lt;RegistrationInfo&gt;      &lt;Date&gt;2026-11-30T13:15:23&lt;/Date&gt;      &lt;Author&gt;WIN11-SOC-01\\\\\\\\corp_user&lt;/Author&gt;      &lt;URI&gt;\\\\\\\\SOCLab_Atomic_T1053_005&lt;/URI&gt;    &lt;/RegistrationInfo&gt;    &lt;Triggers&gt;      &lt;CalendarTrigger&gt;        &lt;StartBoundary&gt;2026-11-30T23:59:00&lt;/StartBoundary&gt;        &lt;Enabled&gt;true&lt;/Enabled&gt;        &lt;ScheduleByDay&gt;          &lt;DaysInterval&gt;1&lt;/DaysInterval&gt;        &lt;/ScheduleByDay&gt;      &lt;/CalendarTrigger&gt;    &lt;/Triggers&gt;    &lt;Settings&gt;      &lt;MultipleInstancesPolicy&gt;IgnoreNew&lt;/MultipleInstancesPolicy&gt;      &lt;DisallowStartIfOnBatteries&gt;true&lt;/DisallowStartIfOnBatteries&gt;      &lt;StopIfGoingOnBatteries&gt;true&lt;/StopIfGoingOnBatteries&gt;      &lt;AllowHardTerminate&gt;true&lt;/AllowHardTerminate&gt;      &lt;StartWhenAvailable&gt;false&lt;/StartWhenAvailable&gt;      &lt;RunOnlyIfNetworkAvailable&gt;false&lt;/RunOnlyIfNetworkAvailable&gt;      &lt;IdleSettings&gt;        &lt;Duration&gt;PT10M&lt;/Duration&gt;        &lt;WaitTimeout&gt;PT1H&lt;/WaitTimeout&gt;        &lt;StopOnIdleEnd&gt;true&lt;/StopOnIdleEnd&gt;        &lt;RestartOnIdle&gt;false&lt;/RestartOnIdle&gt;      &lt;/IdleSettings&gt;      &lt;AllowStartOnDemand&gt;true&lt;/AllowStartOnDemand&gt;      &lt;Enabled&gt;true&lt;/Enabled&gt;      &lt;Hidden&gt;false&lt;/Hidden&gt;      &lt;RunOnlyIfIdle&gt;false&lt;/RunOnlyIfIdle&gt;      &lt;WakeToRun&gt;false&lt;/WakeToRun&gt;      &lt;ExecutionTimeLimit&gt;PT72H&lt;/ExecutionTimeLimit&gt;      &lt;Priority&gt;7&lt;/Priority&gt;    &lt;/Settings&gt;    &lt;Actions Context=\\\\\\\"Author\\\\\\\"&gt;      &lt;Exec&gt;        &lt;Command&gt;C:\\\\\\\\Users\\\\\\\\corp_user\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\soc_atomic_t1053.cmd&lt;/Command&gt;      &lt;/Exec&gt;    &lt;/Actions&gt;    &lt;Principals&gt;      &lt;Principal id=\\\\\\\"Author\\\\\\\"&gt;        &lt;UserId&gt;WIN11-SOC-01\\\\\\\\corp_user&lt;/UserId&gt;        &lt;LogonType&gt;InteractiveToken&lt;/LogonType&gt;        &lt;RunLevel&gt;LeastPrivilege&lt;/RunLevel&gt;      &lt;/Principal&gt;    &lt;/Principals&gt;  &lt;/Task&gt;\",\"clientProcessStartKey\":\"1688849860265264\",\"clientProcessId\":\"9552\",\"parentProcessId\":\"9012\",\"rpcCallClientLocality\":\"0\",\"fQDN\":\"WIN11-SOC-01\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "eventID": "4698",
+          "version": "1",
+          "level": "0",
+          "task": "12804",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2026-11-30T19:15:23.1590381Z",
+          "eventRecordID": "16532",
+          "processID": "820",
+          "threadID": "5668",
+          "channel": "Security",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"Se creó una tarea programada.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-21-3623811015-3361044348-30300820-1001\r\n\tNombre de cuenta:\t\tcorp_user\r\n\tDominio de cuenta:\t\tWIN11-SOC-01\r\n\tId. de inicio de sesión:\t\t0x4FDC7\r\n\r\nInformación de la tarea:\r\n\tNombre de la tarea: \t\t\\SOCLab_Atomic_T1053_005\r\n\tContenido de la tarea: \t\t<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo>\r\n    <Date>2026-11-30T13:15:23</Date>\r\n    <Author>WIN11-SOC-01\\corp_user</Author>\r\n    <URI>\\SOCLab_Atomic_T1053_005</URI>\r\n  </RegistrationInfo>\r\n  <Triggers>\r\n    <CalendarTrigger>\r\n      <StartBoundary>2026-11-30T23:59:00</StartBoundary>\r\n      <Enabled>true</Enabled>\r\n      <ScheduleByDay>\r\n        <DaysInterval>1</DaysInterval>\r\n      </ScheduleByDay>\r\n    </CalendarTrigger>\r\n  </Triggers>\r\n  <Settings>\r\n    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\r\n    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>\r\n    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>\r\n    <AllowHardTerminate>true</AllowHardTerminate>\r\n    <StartWhenAvailable>false</StartWhenAvailable>\r\n    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>\r\n    <IdleSettings>\r\n      <Duration>PT10M</Duration>\r\n      <WaitTimeout>PT1H</WaitTimeout>\r\n      <StopOnIdleEnd>true</StopOnIdleEnd>\r\n      <RestartOnIdle>false</RestartOnIdle>\r\n    </IdleSettings>\r\n    <AllowStartOnDemand>true</AllowStartOnDemand>\r\n    <Enabled>true</Enabled>\r\n    <Hidden>false</Hidden>\r\n    <RunOnlyIfIdle>false</RunOnlyIfIdle>\r\n    <WakeToRun>false</WakeToRun>\r\n    <ExecutionTimeLimit>PT72H</ExecutionTimeLimit>\r\n    <Priority>7</Priority>\r\n  </Settings>\r\n  <Actions Context=\"Author\">\r\n    <Exec>\r\n      <Command>C:\\Users\\corp_user\\AppData\\Local\\Temp\\soc_atomic_t1053.cmd</Command>\r\n    </Exec>\r\n  </Actions>\r\n  <Principals>\r\n    <Principal id=\"Author\">\r\n      <UserId>WIN11-SOC-01\\corp_user</UserId>\r\n      <LogonType>InteractiveToken</LogonType>\r\n      <RunLevel>LeastPrivilege</RunLevel>\r\n    </Principal>\r\n  </Principals>\r\n</Task>\r\n\r\nOtro tipo de información:\r\n\tProcessCreationTime: \t\t1688849860265264\r\n\tClientProcessId: \t\t\t9552\r\n\tParentProcessId: \t\t\t9012\r\n\tFQDN: \t\t0\r\n\t\""
+        },
+        "eventdata": {
+          "subjectUserSid": "S-1-5-21-3623811015-3361044348-30300820-1001",
+          "subjectUserName": "corp_user",
+          "subjectDomainName": "WIN11-SOC-01",
+          "subjectLogonId": "0x4fdc7",
+          "taskName": "\\\\SOCLab_Atomic_T1053_005",
+          "taskContent": "&lt;?xml version=\\\"1.0\\\" encoding=\\\"UTF-16\\\"?&gt;  &lt;Task version=\\\"1.2\\\" xmlns=\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\"&gt;    &lt;RegistrationInfo&gt;      &lt;Date&gt;2026-11-30T13:15:23&lt;/Date&gt;      &lt;Author&gt;WIN11-SOC-01\\\\corp_user&lt;/Author&gt;      &lt;URI&gt;\\\\SOCLab_Atomic_T1053_005&lt;/URI&gt;    &lt;/RegistrationInfo&gt;    &lt;Triggers&gt;      &lt;CalendarTrigger&gt;        &lt;StartBoundary&gt;2026-11-30T23:59:00&lt;/StartBoundary&gt;        &lt;Enabled&gt;true&lt;/Enabled&gt;        &lt;ScheduleByDay&gt;          &lt;DaysInterval&gt;1&lt;/DaysInterval&gt;        &lt;/ScheduleByDay&gt;      &lt;/CalendarTrigger&gt;    &lt;/Triggers&gt;    &lt;Settings&gt;      &lt;MultipleInstancesPolicy&gt;IgnoreNew&lt;/MultipleInstancesPolicy&gt;      &lt;DisallowStartIfOnBatteries&gt;true&lt;/DisallowStartIfOnBatteries&gt;      &lt;StopIfGoingOnBatteries&gt;true&lt;/StopIfGoingOnBatteries&gt;      &lt;AllowHardTerminate&gt;true&lt;/AllowHardTerminate&gt;      &lt;StartWhenAvailable&gt;false&lt;/StartWhenAvailable&gt;      &lt;RunOnlyIfNetworkAvailable&gt;false&lt;/RunOnlyIfNetworkAvailable&gt;      &lt;IdleSettings&gt;        &lt;Duration&gt;PT10M&lt;/Duration&gt;        &lt;WaitTimeout&gt;PT1H&lt;/WaitTimeout&gt;        &lt;StopOnIdleEnd&gt;true&lt;/StopOnIdleEnd&gt;        &lt;RestartOnIdle&gt;false&lt;/RestartOnIdle&gt;      &lt;/IdleSettings&gt;      &lt;AllowStartOnDemand&gt;true&lt;/AllowStartOnDemand&gt;      &lt;Enabled&gt;true&lt;/Enabled&gt;      &lt;Hidden&gt;false&lt;/Hidden&gt;      &lt;RunOnlyIfIdle&gt;false&lt;/RunOnlyIfIdle&gt;      &lt;WakeToRun&gt;false&lt;/WakeToRun&gt;      &lt;ExecutionTimeLimit&gt;PT72H&lt;/ExecutionTimeLimit&gt;      &lt;Priority&gt;7&lt;/Priority&gt;    &lt;/Settings&gt;    &lt;Actions Context=\\\"Author\\\"&gt;      &lt;Exec&gt;        &lt;Command&gt;C:\\\\Users\\\\corp_user\\\\AppData\\\\Local\\\\Temp\\\\soc_atomic_t1053.cmd&lt;/Command&gt;      &lt;/Exec&gt;    &lt;/Actions&gt;    &lt;Principals&gt;      &lt;Principal id=\\\"Author\\\"&gt;        &lt;UserId&gt;WIN11-SOC-01\\\\corp_user&lt;/UserId&gt;        &lt;LogonType&gt;InteractiveToken&lt;/LogonType&gt;        &lt;RunLevel&gt;LeastPrivilege&lt;/RunLevel&gt;      &lt;/Principal&gt;    &lt;/Principals&gt;  &lt;/Task&gt;",
+          "clientProcessStartKey": "1688849860265264",
+          "clientProcessId": "9552",
+          "parentProcessId": "9012",
+          "rpcCallClientLocality": "0",
+          "fQDN": "WIN11-SOC-01"
+        }
+      }
+    },
+    "location": "EventChannel"
+  }
+]
