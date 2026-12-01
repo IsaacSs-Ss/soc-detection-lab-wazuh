@@ -8,9 +8,10 @@
     2. Verifica firmas digitales Authenticode (`Get-AuthenticodeSignature`) de los binarios
        descargados o locales antes de su ejecución privilegiada e instala o actualiza de forma
        idempotente Microsoft Sysmon (Sysmon64.exe) con `sysmon-config.xml`.
-    3. Habilita por GUID universal independiente del idioma (`{0CCE922B-69AE-11D9-BED3-505054503030}`)
-       la auditoría nativa de creación de procesos (`Security Event ID 4688`) junto con el registro
-       completo de `CommandLine` en directivas de sistema.
+    3. Habilita por GUID universal independiente del idioma la auditoría nativa de creación de
+       procesos (`{0CCE922B-69AE-11D9-BED3-505054503030}`, `Security Event ID 4688`) con registro
+       completo de `CommandLine`, así como la subcategoría `Audit Other Object Access Events`
+       (`{0CCE9227-69AE-11D9-BED3-505054503030}`) para registrar tareas programadas (`Event ID 4698`).
     4. Instala Wazuh Agent v4.9.2 apuntando a la IP interna Host-Only del Manager (sin IPs reales
        hardcodeadas en el repositorio) e inyecta de manera idempotente en `ossec.conf` el canal
        `Microsoft-Windows-Sysmon/Operational` en formato `eventchannel`.
@@ -162,11 +163,17 @@ if ($null -eq $sysmonActive -or $sysmonActive.Status -ne "Running") {
 [void](Get-WinEvent -ListLog "Microsoft-Windows-Sysmon/Operational" -ErrorAction Stop)
 Write-Host "      -> Canal Microsoft-Windows-Sysmon/Operational activo y verificado." -ForegroundColor Green
 
-Write-Host "[3/5] Habilitando auditoría Security 4688 con línea de comandos completa (GUID universal)..." -ForegroundColor Cyan
-# GUID universal de 'Audit Process Creation' independiente del idioma de Windows
+Write-Host "[3/5] Habilitando auditoría Security 4688 (CommandLine) y 4698 (Tareas Programadas) por GUID universal..." -ForegroundColor Cyan
+# GUID universal de 'Audit Process Creation' (Security Event ID 4688), independiente del idioma de Windows
 & auditpol.exe /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable | Out-Null
 if ($LASTEXITCODE -ne 0) {
-    throw "auditpol.exe falló al habilitar la subcategoría {0CCE922B-69AE-11D9-BED3-505054503030}."
+    throw "auditpol.exe falló al habilitar la subcategoría {0CCE922B-69AE-11D9-BED3-505054503030} (Security 4688)."
+}
+
+# GUID universal de 'Audit Other Object Access Events' (Security Event ID 4698 - Scheduled Tasks), independiente del idioma
+& auditpol.exe /set /subcategory:"{0CCE9227-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    throw "auditpol.exe falló al habilitar la subcategoría {0CCE9227-69AE-11D9-BED3-505054503030} (Security 4698)."
 }
 
 $auditRegPath = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit"
@@ -174,7 +181,7 @@ if (-not (Test-Path $auditRegPath)) {
     New-Item -Path $auditRegPath -Force | Out-Null
 }
 New-ItemProperty -Path $auditRegPath -Name "ProcessCreationIncludeCmdLine_Enabled" -PropertyType DWord -Value 1 -Force | Out-Null
-Write-Host "      -> Security Event ID 4688 + ProcessCreationIncludeCmdLine_Enabled=1 aplicados." -ForegroundColor Green
+Write-Host "      -> Security Event ID 4688 (CommandLine=1) y Event ID 4698 habilitados por GUID universal." -ForegroundColor Green
 
 Write-Host "[4/5] Verificando instalación de Wazuh Agent v$WazuhVersion..." -ForegroundColor Cyan
 $ossecDir = "${env:ProgramFiles(x86)}\ossec-agent"
