@@ -1,0 +1,229 @@
+[
+  {
+    "timestamp": "2026-11-30T19:15:21.747+0000",
+    "rule": {
+      "level": 3,
+      "description": "A process was created.",
+      "id": "67027",
+      "firedtimes": 299,
+      "mail": false,
+      "groups": [
+        "windows",
+        " WEF"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066121.2543042",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4688\",\"version\":\"2\",\"level\":\"0\",\"task\":\"13312\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-11-30T19:15:19.9572384Z\",\"eventRecordID\":\"16528\",\"processID\":\"4\",\"threadID\":\"3056\",\"channel\":\"Security\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Se creó un nuevo proceso.\\r\\n\\r\\nFirmante creador:\\r\\n\\tIdentificador de seguridad:\\t\\tS-1-5-21-3623811015-3361044348-30300820-1001\\r\\n\\tNombre de cuenta:\\t\\tcorp_user\\r\\n\\tDominio de cuenta:\\t\\tWIN11-SOC-01\\r\\n\\tIdentificador de inicio de sesión:\\t\\t0x4FDC7\\r\\n\\r\\nFirmante de destino:\\r\\n\\tIdentificador de seguridad:\\t\\tS-1-0-0\\r\\n\\tNombre de cuenta:\\t\\t-\\r\\n\\tDominio de cuenta:\\t\\t-\\r\\n\\tIdentificador de inicio de sesión:\\t\\t0x0\\r\\n\\r\\nInformación de proceso:\\r\\n\\tIdentificador del nuevo proceso:\\t\\t0x1664\\r\\n\\tNombre del nuevo proceso:\\tC:\\\\Windows\\\\System32\\\\reg.exe\\r\\n\\tTipo de elevación de token:\\tTokenElevationTypeFull (2)\\r\\n\\tEtiqueta obligatoria:\\t\\tS-1-16-12288\\r\\n\\tIdentificador del proceso creador:\\t0x2334\\r\\n\\tNombre del proceso creador:\\tC:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\n\\tLínea de comandos de proceso:\\t\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd /f\\r\\n\\r\\nEl tipo de elevación de token indica el tipo de token que se asignó al nuevo proceso de acuerdo con la directiva Control de cuentas de usuario.\\r\\n\\r\\nEl tipo 1 es un token completo sin privilegios quitados ni grupos deshabilitados. Solo se usa un token completo si Control de cuentas de usuario está deshabilitado o si el usuario es la cuenta predefinida Administrador o una cuenta de servicio.\\r\\n\\r\\nEl tipo 2 es un token elevado sin privilegios quitados ni grupos deshabilitados. Se usa un token elevado cuando Control de cuentas de usuario está habilitado y el usuario elige iniciar el programa mediante Ejecutar como administrador. También se usa un token elevado cuando se configura una aplicación para que siempre requiera un privilegio administrativo o para que siempre requiera el máximo privilegio y el usuario pertenece al grupo Administradores.\\r\\n\\r\\nEl tipo 3 es un token limitado con los privilegios administrativos quitados y los grupos administrativos deshabilitados. El token limitado se usa cuando Control de cuentas de usuario está habilitado, la aplicación no requiere un privilegio administrativo y el usuario no elige iniciar el programa mediante Ejecutar como administrador.\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-21-3623811015-3361044348-30300820-1001\",\"subjectUserName\":\"corp_user\",\"subjectDomainName\":\"WIN11-SOC-01\",\"subjectLogonId\":\"0x4fdc7\",\"newProcessId\":\"0x1664\",\"newProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\reg.exe\",\"tokenElevationType\":\"%%1937\",\"processId\":\"0x2334\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\reg.exe\\\\\\\" add HKCU\\\\\\\\Software\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\CurrentVersion\\\\\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\\\\\Users\\\\\\\\Public\\\\\\\\soc_atomic_startup.cmd /f\",\"targetUserSid\":\"S-1-0-0\",\"targetLogonId\":\"0x0\",\"parentProcessName\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"mandatoryLabel\":\"S-1-16-12288\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "eventID": "4688",
+          "version": "2",
+          "level": "0",
+          "task": "13312",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2026-11-30T19:15:19.9572384Z",
+          "eventRecordID": "16528",
+          "processID": "4",
+          "threadID": "3056",
+          "channel": "Security",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"Se creó un nuevo proceso.\r\n\r\nFirmante creador:\r\n\tIdentificador de seguridad:\t\tS-1-5-21-3623811015-3361044348-30300820-1001\r\n\tNombre de cuenta:\t\tcorp_user\r\n\tDominio de cuenta:\t\tWIN11-SOC-01\r\n\tIdentificador de inicio de sesión:\t\t0x4FDC7\r\n\r\nFirmante de destino:\r\n\tIdentificador de seguridad:\t\tS-1-0-0\r\n\tNombre de cuenta:\t\t-\r\n\tDominio de cuenta:\t\t-\r\n\tIdentificador de inicio de sesión:\t\t0x0\r\n\r\nInformación de proceso:\r\n\tIdentificador del nuevo proceso:\t\t0x1664\r\n\tNombre del nuevo proceso:\tC:\\Windows\\System32\\reg.exe\r\n\tTipo de elevación de token:\tTokenElevationTypeFull (2)\r\n\tEtiqueta obligatoria:\t\tS-1-16-12288\r\n\tIdentificador del proceso creador:\t0x2334\r\n\tNombre del proceso creador:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tLínea de comandos de proceso:\t\"C:\\WINDOWS\\system32\\reg.exe\" add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\Users\\Public\\soc_atomic_startup.cmd /f\r\n\r\nEl tipo de elevación de token indica el tipo de token que se asignó al nuevo proceso de acuerdo con la directiva Control de cuentas de usuario.\r\n\r\nEl tipo 1 es un token completo sin privilegios quitados ni grupos deshabilitados. Solo se usa un token completo si Control de cuentas de usuario está deshabilitado o si el usuario es la cuenta predefinida Administrador o una cuenta de servicio.\r\n\r\nEl tipo 2 es un token elevado sin privilegios quitados ni grupos deshabilitados. Se usa un token elevado cuando Control de cuentas de usuario está habilitado y el usuario elige iniciar el programa mediante Ejecutar como administrador. También se usa un token elevado cuando se configura una aplicación para que siempre requiera un privilegio administrativo o para que siempre requiera el máximo privilegio y el usuario pertenece al grupo Administradores.\r\n\r\nEl tipo 3 es un token limitado con los privilegios administrativos quitados y los grupos administrativos deshabilitados. El token limitado se usa cuando Control de cuentas de usuario está habilitado, la aplicación no requiere un privilegio administrativo y el usuario no elige iniciar el programa mediante Ejecutar como administrador.\""
+        },
+        "eventdata": {
+          "subjectUserSid": "S-1-5-21-3623811015-3361044348-30300820-1001",
+          "subjectUserName": "corp_user",
+          "subjectDomainName": "WIN11-SOC-01",
+          "subjectLogonId": "0x4fdc7",
+          "newProcessId": "0x1664",
+          "newProcessName": "C:\\\\Windows\\\\System32\\\\reg.exe",
+          "tokenElevationType": "%%1937",
+          "processId": "0x2334",
+          "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd /f",
+          "targetUserSid": "S-1-0-0",
+          "targetLogonId": "0x0",
+          "parentProcessName": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "mandatoryLabel": "S-1-16-12288"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:21.764+0000",
+    "rule": {
+      "level": 10,
+      "description": "Value added to registry key has Base64-like pattern",
+      "id": "92041",
+      "mitre": {
+        "id": [
+          "T1027",
+          "T1112"
+        ],
+        "tactic": [
+          "Defense Evasion"
+        ],
+        "technique": [
+          "Obfuscated Files or Information",
+          "Modify Registry"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "sysmon",
+        "sysmon_eid1_detections",
+        "windows"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066121.2550038",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:19.9682745Z\",\"eventRecordID\":\"2746\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process Create:\\r\\nRuleName: -\\r\\nUtcTime: 2026-11-30 19:15:19.957\\r\\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\\r\\nProcessId: 5732\\r\\nImage: C:\\\\Windows\\\\System32\\\\reg.exe\\r\\nFileVersion: 10.0.26100.5074 (WinBuild.160101.0800)\\r\\nDescription: Registry Console Tool\\r\\nProduct: Microsoft® Windows® Operating System\\r\\nCompany: Microsoft Corporation\\r\\nOriginalFileName: reg.exe\\r\\nCommandLine: \\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd /f\\r\\nCurrentDirectory: C:\\\\WINDOWS\\\\system32\\\\\\r\\nUser: WIN11-SOC-01\\\\corp_user\\r\\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\\r\\nLogonId: 0x4FDC7\\r\\nTerminalSessionId: 1\\r\\nIntegrityLevel: High\\r\\nHashes: SHA256=EF37663B44AC66920C6F33694DEEA01ACB78AE3F3012884819373FA04C3EB5F0\\r\\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\\r\\nParentProcessId: 9012\\r\\nParentImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nParentCommandLine: \\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" \\r\\nParentUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"utcTime\":\"2026-11-30 19:15:19.957\",\"processGuid\":\"{527729bb-cb47-6b0d-2d05-000000000600}\",\"processId\":\"5732\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\reg.exe\",\"fileVersion\":\"10.0.26100.5074 (WinBuild.160101.0800)\",\"description\":\"Registry Console Tool\",\"product\":\"Microsoft® Windows® Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"reg.exe\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\reg.exe\\\\\\\" add HKCU\\\\\\\\Software\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\CurrentVersion\\\\\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\\\\\Users\\\\\\\\Public\\\\\\\\soc_atomic_startup.cmd /f\",\"currentDirectory\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\",\"logonGuid\":\"{527729bb-e300-6b08-c7fd-040000000000}\",\"logonId\":\"0x4fdc7\",\"terminalSessionId\":\"1\",\"integrityLevel\":\"High\",\"hashes\":\"SHA256=EF37663B44AC66920C6F33694DEEA01ACB78AE3F3012884819373FA04C3EB5F0\",\"parentProcessGuid\":\"{527729bb-e338-6b08-a800-000000000600}\",\"parentProcessId\":\"9012\",\"parentImage\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"parentCommandLine\":\"\\\\\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\\\\\"\",\"parentUser\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Sysmon",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "eventID": "1",
+          "version": "5",
+          "level": "4",
+          "task": "1",
+          "opcode": "0",
+          "keywords": "0x8000000000000000",
+          "systemTime": "2026-11-30T19:15:19.9682745Z",
+          "eventRecordID": "2746",
+          "processID": "5140",
+          "threadID": "4856",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "INFORMATION",
+          "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-11-30 19:15:19.957\r\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\r\nProcessId: 5732\r\nImage: C:\\Windows\\System32\\reg.exe\r\nFileVersion: 10.0.26100.5074 (WinBuild.160101.0800)\r\nDescription: Registry Console Tool\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: reg.exe\r\nCommandLine: \"C:\\WINDOWS\\system32\\reg.exe\" add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\Users\\Public\\soc_atomic_startup.cmd /f\r\nCurrentDirectory: C:\\WINDOWS\\system32\\\r\nUser: WIN11-SOC-01\\corp_user\r\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\r\nLogonId: 0x4FDC7\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: SHA256=EF37663B44AC66920C6F33694DEEA01ACB78AE3F3012884819373FA04C3EB5F0\r\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\r\nParentProcessId: 9012\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \r\nParentUser: WIN11-SOC-01\\corp_user\""
+        },
+        "eventdata": {
+          "utcTime": "2026-11-30 19:15:19.957",
+          "processGuid": "{527729bb-cb47-6b0d-2d05-000000000600}",
+          "processId": "5732",
+          "image": "C:\\\\Windows\\\\System32\\\\reg.exe",
+          "fileVersion": "10.0.26100.5074 (WinBuild.160101.0800)",
+          "description": "Registry Console Tool",
+          "product": "Microsoft® Windows® Operating System",
+          "company": "Microsoft Corporation",
+          "originalFileName": "reg.exe",
+          "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabAtomicUpdater /t REG_SZ /d C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd /f",
+          "currentDirectory": "C:\\\\WINDOWS\\\\system32\\\\",
+          "user": "WIN11-SOC-01\\\\corp_user",
+          "logonGuid": "{527729bb-e300-6b08-c7fd-040000000000}",
+          "logonId": "0x4fdc7",
+          "terminalSessionId": "1",
+          "integrityLevel": "High",
+          "hashes": "SHA256=EF37663B44AC66920C6F33694DEEA01ACB78AE3F3012884819373FA04C3EB5F0",
+          "parentProcessGuid": "{527729bb-e338-6b08-a800-000000000600}",
+          "parentProcessId": "9012",
+          "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "parentCommandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\"",
+          "parentUser": "WIN11-SOC-01\\\\corp_user"
+        }
+      }
+    },
+    "location": "EventChannel"
+  },
+  {
+    "timestamp": "2026-11-30T19:15:21.765+0000",
+    "rule": {
+      "level": 6,
+      "description": "Registry entry to be executed on next logon was modified using command line application reg.exe",
+      "id": "92302",
+      "mitre": {
+        "id": [
+          "T1547.001"
+        ],
+        "tactic": [
+          "Persistence",
+          "Privilege Escalation"
+        ],
+        "technique": [
+          "Registry Run Keys / Startup Folder"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "sysmon",
+        "sysmon_eid13_detections",
+        "windows"
+      ]
+    },
+    "agent": {
+      "id": "003",
+      "name": "win-soc-endpoint",
+      "ip": "192.168.56.101"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "id": "1796066121.2556037",
+    "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"13\",\"version\":\"2\",\"level\":\"4\",\"task\":\"13\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:19.9784949Z\",\"eventRecordID\":\"2748\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Registry value set:\\r\\nRuleName: Sysmon_EID13_RegistryPersistence\\r\\nEventType: SetValue\\r\\nUtcTime: 2026-11-30 19:15:19.976\\r\\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\\r\\nProcessId: 5732\\r\\nImage: C:\\\\WINDOWS\\\\system32\\\\reg.exe\\r\\nTargetObject: HKU\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\SOCLabAtomicUpdater\\r\\nDetails: C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd\\r\\nUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"ruleName\":\"Sysmon_EID13_RegistryPersistence\",\"eventType\":\"SetValue\",\"utcTime\":\"2026-11-30 19:15:19.976\",\"processGuid\":\"{527729bb-cb47-6b0d-2d05-000000000600}\",\"processId\":\"5732\",\"image\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\reg.exe\",\"targetObject\":\"HKU\\\\\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\\\\\Software\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\CurrentVersion\\\\\\\\Run\\\\\\\\SOCLabAtomicUpdater\",\"details\":\"C:\\\\\\\\Users\\\\\\\\Public\\\\\\\\soc_atomic_startup.cmd\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "providerName": "Microsoft-Windows-Sysmon",
+          "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+          "eventID": "13",
+          "version": "2",
+          "level": "4",
+          "task": "13",
+          "opcode": "0",
+          "keywords": "0x8000000000000000",
+          "systemTime": "2026-11-30T19:15:19.9784949Z",
+          "eventRecordID": "2748",
+          "processID": "5140",
+          "threadID": "4856",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WIN11-SOC-01",
+          "severityValue": "INFORMATION",
+          "message": "\"Registry value set:\r\nRuleName: Sysmon_EID13_RegistryPersistence\r\nEventType: SetValue\r\nUtcTime: 2026-11-30 19:15:19.976\r\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\r\nProcessId: 5732\r\nImage: C:\\WINDOWS\\system32\\reg.exe\r\nTargetObject: HKU\\S-1-5-21-3623811015-3361044348-30300820-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SOCLabAtomicUpdater\r\nDetails: C:\\Users\\Public\\soc_atomic_startup.cmd\r\nUser: WIN11-SOC-01\\corp_user\""
+        },
+        "eventdata": {
+          "ruleName": "Sysmon_EID13_RegistryPersistence",
+          "eventType": "SetValue",
+          "utcTime": "2026-11-30 19:15:19.976",
+          "processGuid": "{527729bb-cb47-6b0d-2d05-000000000600}",
+          "processId": "5732",
+          "image": "C:\\\\WINDOWS\\\\system32\\\\reg.exe",
+          "targetObject": "HKU\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\SOCLabAtomicUpdater",
+          "details": "C:\\\\Users\\\\Public\\\\soc_atomic_startup.cmd",
+          "user": "WIN11-SOC-01\\\\corp_user"
+        }
+      }
+    },
+    "location": "EventChannel"
+  }
+]
