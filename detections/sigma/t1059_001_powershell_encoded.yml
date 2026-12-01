@@ -1,0 +1,40 @@
+# Traducción Wazuh: regla 100001 en detections/wazuh-rules/local_rules.xml
+# Caso malicioso: detections/test-cases/t1059_001_powershell_encoded.json (evento 0)
+# Caso benigno:   detections/test-cases/phase4_benign_contrast_cases.json (BENIGN-T1059.001)
+title: PowerShell con comando codificado en Base64 (EncodedCommand y abreviaturas)
+id: 1de630ba-7f97-405e-a2e6-ca651fb04b58
+status: experimental
+description: |
+    Detecta un proceso de PowerShell (powershell.exe o pwsh, incluso renombrado, gracias a
+    OriginalFileName) que recibe el código a ejecutar en Base64 mediante -EncodedCommand o
+    cualquiera de sus abreviaturas válidas (-e, -ec, -en, -enc ... -encodedcommand), con
+    prefijo "-", "/" o guiones tipográficos. Codificar el código en Base64 lo oculta de una
+    revisión rápida de la línea de comandos y es un patrón habitual de cargadores maliciosos.
+    No alerta por el simple uso de PowerShell ni por -ExecutionPolicy o -Command.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+author: Isaac Sánchez Samaniego
+date: 2026/12/01
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    # Identidad del proceso: nombre en disco o nombre interno del binario (resiste el renombrado).
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    # Comportamiento: parámetro EncodedCommand (o abreviatura) seguido de un bloque Base64.
+    selection_encoded:
+        CommandLine|re|i: '(?:^|\s)[-/–—―](?:e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\s+["'']?[A-Za-z0-9+/=]{16,}'
+    condition: all of selection_*
+falsepositives:
+    - Herramientas de gestión o despliegue que lanzan PowerShell con -EncodedCommand para evitar problemas de comillas; se validan por proceso padre, ruta y usuario en la línea base de la Fase 5.
+level: high
