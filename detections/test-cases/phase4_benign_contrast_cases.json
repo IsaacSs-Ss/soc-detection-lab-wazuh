@@ -1,0 +1,699 @@
+{
+  "descripcion": "Casos benignos de contraste de la Fase 4. Cada caso es un evento legítimo parecido al ataque de su técnica y no debe disparar la regla bajo prueba. Se valida pasando el campo full_log de cada evento por /var/ossec/bin/wazuh-logtest; los eventos de un mismo caso se procesan en la misma sesión.",
+  "autor": "Isaac Sánchez Samaniego",
+  "fecha": "2026-12-01",
+  "version_wazuh": "4.9.2",
+  "origenes": {
+    "real": "Evento capturado en /var/ossec/logs/archives/ del laboratorio. Sanitizado con el mismo mapeo de la Fase 3: equipo -> WIN11-SOC-01, usuario -> corp_user, SID -> S-1-5-21-3623811015-3361044348-30300820-1001, IP del agente -> 192.168.56.101. El resto de campos (marcas de tiempo, GUID, PID, hashes) se conserva tal como se capturó.",
+    "construido": "Evento escrito para la prueba a partir de un evento real sanitizado de la Fase 3; solo cambian los campos de campos_modificados (y sus líneas en message y full_log). No es una captura y no debe citarse como telemetría real."
+  },
+  "casos": [
+    {
+      "id": "BENIGN-T1059.001",
+      "tecnica": "T1059.001",
+      "regla_bajo_prueba": "100001",
+      "origen": "real",
+      "fuente": "archives 2026-11-27, Sysmon EID 1, eventRecordID 1055",
+      "escenario": "Windows (CompatTelRunner.exe, telemetría programada) lanza PowerShell como SYSTEM con -ExecutionPolicy Restricted -Command.",
+      "por_que_se_parece": "Mismo binario (OriginalFileName PowerShell.EXE) con parámetros que empiezan por -E y -C; una regla que buscara solo '-e' como prefijo dispararía con -ExecutionPolicy.",
+      "por_que_es_benigno": "No usa EncodedCommand ni sus abreviaturas: el código va en texto claro.",
+      "resultado_esperado": "No dispara 100001 (termina en el puente 100010, nivel 0, en wazuh-logtest).",
+      "eventos": [
+        {
+          "timestamp": "2026-11-27T02:28:00.938+0000",
+          "agent": {
+            "id": "003",
+            "name": "win-soc-endpoint",
+            "ip": "192.168.56.101"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795746480.6174135",
+          "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-27T02:27:59.0230345Z\",\"eventRecordID\":\"1055\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process Create:\\r\\nRuleName: -\\r\\nUtcTime: 2026-11-27 02:27:59.006\\r\\nProcessGuid: {527729bb-eaaf-6b08-3603-000000000600}\\r\\nProcessId: 8400\\r\\nImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nFileVersion: 10.0.26100.9278 (WinBuild.160101.0800)\\r\\nDescription: Windows PowerShell\\r\\nProduct: Microsoft® Windows® Operating System\\r\\nCompany: Microsoft Corporation\\r\\nOriginalFileName: PowerShell.EXE\\r\\nCommandLine: powershell.exe -ExecutionPolicy Restricted -Command Write-Host 'Final result: 1';\\r\\nCurrentDirectory: C:\\\\WINDOWS\\\\system32\\\\\\r\\nUser: NT AUTHORITY\\\\SYSTEM\\r\\nLogonGuid: {527729bb-e2f7-6b08-e703-000000000000}\\r\\nLogonId: 0x3E7\\r\\nTerminalSessionId: 0\\r\\nIntegrityLevel: System\\r\\nHashes: SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E\\r\\nParentProcessGuid: {527729bb-ea76-6b08-3103-000000000600}\\r\\nParentProcessId: 8488\\r\\nParentImage: C:\\\\Windows\\\\System32\\\\CompatTelRunner.exe\\r\\nParentCommandLine: C:\\\\WINDOWS\\\\system32\\\\compattelrunner.exe -cv:BqdZ7qoro0SbdsXA.0.5 -wce:0000000000000000  -fullsync -m:appraiser.dll -f:DoScheduledTelemetryRun \\r\\nParentUser: NT AUTHORITY\\\\SYSTEM\\\"\"},\"eventdata\":{\"utcTime\":\"2026-11-27 02:27:59.006\",\"processGuid\":\"{527729bb-eaaf-6b08-3603-000000000600}\",\"processId\":\"8400\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"fileVersion\":\"10.0.26100.9278 (WinBuild.160101.0800)\",\"description\":\"Windows PowerShell\",\"product\":\"Microsoft® Windows® Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"PowerShell.EXE\",\"commandLine\":\"powershell.exe -ExecutionPolicy Restricted -Command Write-Host 'Final result: 1';\",\"currentDirectory\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\\",\"user\":\"NT AUTHORITY\\\\\\\\SYSTEM\",\"logonGuid\":\"{527729bb-e2f7-6b08-e703-000000000000}\",\"logonId\":\"0x3e7\",\"terminalSessionId\":\"0\",\"integrityLevel\":\"System\",\"hashes\":\"SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E\",\"parentProcessGuid\":\"{527729bb-ea76-6b08-3103-000000000600}\",\"parentProcessId\":\"8488\",\"parentImage\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\CompatTelRunner.exe\",\"parentCommandLine\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\compattelrunner.exe -cv:BqdZ7qoro0SbdsXA.0.5 -wce:0000000000000000  -fullsync -m:appraiser.dll -f:DoScheduledTelemetryRun\",\"parentUser\":\"NT AUTHORITY\\\\\\\\SYSTEM\"}}}",
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "data": {
+            "win": {
+              "system": {
+                "providerName": "Microsoft-Windows-Sysmon",
+                "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "eventID": "1",
+                "version": "5",
+                "level": "4",
+                "task": "1",
+                "opcode": "0",
+                "keywords": "0x8000000000000000",
+                "systemTime": "2026-11-27T02:27:59.0230345Z",
+                "eventRecordID": "1055",
+                "processID": "5140",
+                "threadID": "4856",
+                "channel": "Microsoft-Windows-Sysmon/Operational",
+                "computer": "WIN11-SOC-01",
+                "severityValue": "INFORMATION",
+                "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-11-27 02:27:59.006\r\nProcessGuid: {527729bb-eaaf-6b08-3603-000000000600}\r\nProcessId: 8400\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nFileVersion: 10.0.26100.9278 (WinBuild.160101.0800)\r\nDescription: Windows PowerShell\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: PowerShell.EXE\r\nCommandLine: powershell.exe -ExecutionPolicy Restricted -Command Write-Host 'Final result: 1';\r\nCurrentDirectory: C:\\WINDOWS\\system32\\\r\nUser: NT AUTHORITY\\SYSTEM\r\nLogonGuid: {527729bb-e2f7-6b08-e703-000000000000}\r\nLogonId: 0x3E7\r\nTerminalSessionId: 0\r\nIntegrityLevel: System\r\nHashes: SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E\r\nParentProcessGuid: {527729bb-ea76-6b08-3103-000000000600}\r\nParentProcessId: 8488\r\nParentImage: C:\\Windows\\System32\\CompatTelRunner.exe\r\nParentCommandLine: C:\\WINDOWS\\system32\\compattelrunner.exe -cv:BqdZ7qoro0SbdsXA.0.5 -wce:0000000000000000  -fullsync -m:appraiser.dll -f:DoScheduledTelemetryRun \r\nParentUser: NT AUTHORITY\\SYSTEM\""
+              },
+              "eventdata": {
+                "utcTime": "2026-11-27 02:27:59.006",
+                "processGuid": "{527729bb-eaaf-6b08-3603-000000000600}",
+                "processId": "8400",
+                "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "fileVersion": "10.0.26100.9278 (WinBuild.160101.0800)",
+                "description": "Windows PowerShell",
+                "product": "Microsoft® Windows® Operating System",
+                "company": "Microsoft Corporation",
+                "originalFileName": "PowerShell.EXE",
+                "commandLine": "powershell.exe -ExecutionPolicy Restricted -Command Write-Host 'Final result: 1';",
+                "currentDirectory": "C:\\\\WINDOWS\\\\system32\\\\",
+                "user": "NT AUTHORITY\\\\SYSTEM",
+                "logonGuid": "{527729bb-e2f7-6b08-e703-000000000000}",
+                "logonId": "0x3e7",
+                "terminalSessionId": "0",
+                "integrityLevel": "System",
+                "hashes": "SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+                "parentProcessGuid": "{527729bb-ea76-6b08-3103-000000000600}",
+                "parentProcessId": "8488",
+                "parentImage": "C:\\\\Windows\\\\System32\\\\CompatTelRunner.exe",
+                "parentCommandLine": "C:\\\\WINDOWS\\\\system32\\\\compattelrunner.exe -cv:BqdZ7qoro0SbdsXA.0.5 -wce:0000000000000000  -fullsync -m:appraiser.dll -f:DoScheduledTelemetryRun",
+                "parentUser": "NT AUTHORITY\\\\SYSTEM"
+              }
+            }
+          },
+          "location": "EventChannel"
+        }
+      ]
+    },
+    {
+      "id": "BENIGN-T1003.001",
+      "tecnica": "T1003.001",
+      "regla_bajo_prueba": "100002",
+      "origen": "real",
+      "fuente": "archives 2026-11-30, Sysmon EID 10, eventRecordID 4162",
+      "escenario": "svchost.exe (tokenbroker.dll) abre lsass.exe con GrantedAccess 0x101000.",
+      "por_que_se_parece": "Mismo destino (lsass.exe) y una máscara que empieza por 0x1010; la regla nativa 92900, sin anclas, lo alertó en vivo con nivel 12 (campo rule del evento).",
+      "por_que_es_benigno": "0x101000 = SYNCHRONIZE (0x100000) + PROCESS_QUERY_LIMITED_INFORMATION (0x1000): no incluye PROCESS_VM_READ ni PROCESS_DUP_HANDLE, no puede leer la memoria de LSASS.",
+      "resultado_esperado": "No dispara 100002 (termina en el puente 100011, nivel 0, en wazuh-logtest).",
+      "eventos": [
+        {
+          "timestamp": "2026-11-30T23:49:09.070+0000",
+          "rule": {
+            "level": 12,
+            "description": "Lsass process was accessed by C:\\\\WINDOWS\\\\system32\\\\svchost.exe with read permissions, possible credential dump",
+            "id": "92900",
+            "mitre": {
+              "id": [
+                "T1003.001"
+              ],
+              "tactic": [
+                "Credential Access"
+              ],
+              "technique": [
+                "LSASS Memory"
+              ]
+            },
+            "firedtimes": 1,
+            "mail": true,
+            "groups": [
+              "sysmon",
+              "sysmon_eid10_detections",
+              "windows"
+            ]
+          },
+          "agent": {
+            "id": "003",
+            "name": "win-soc-endpoint",
+            "ip": "192.168.56.101"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1796082549.8038758",
+          "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"10\",\"version\":\"3\",\"level\":\"4\",\"task\":\"10\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T23:49:03.4657189Z\",\"eventRecordID\":\"4162\",\"processID\":\"3104\",\"threadID\":\"4296\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process accessed:\\r\\nRuleName: Sysmon_EID10_ProcessAccess_LSASS\\r\\nUtcTime: 2026-11-30 23:49:03.438\\r\\nSourceProcessGUID: {527729bb-0b54-6b0e-8000-000000000800}\\r\\nSourceProcessId: 4984\\r\\nSourceThreadId: 7788\\r\\nSourceImage: C:\\\\WINDOWS\\\\system32\\\\svchost.exe\\r\\nTargetProcessGUID: {527729bb-0b29-6b0e-0c00-000000000800}\\r\\nTargetProcessId: 820\\r\\nTargetImage: C:\\\\WINDOWS\\\\system32\\\\lsass.exe\\r\\nGrantedAccess: 0x101000\\r\\nCallTrace: C:\\\\WINDOWS\\\\SYSTEM32\\\\ntdll.dll+1674f4|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+8cdae|C:\\\\WINDOWS\\\\System32\\\\combase.dll+122b09|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2000d|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2c700|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2bf5c|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2bde1|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+d2c73|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+4c4ed|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+4bf04|C:\\\\WINDOWS\\\\System32\\\\combase.dll+94463|C:\\\\WINDOWS\\\\System32\\\\combase.dll+93ee7|C:\\\\WINDOWS\\\\System32\\\\combase.dll+936b8|C:\\\\WINDOWS\\\\System32\\\\combase.dll+cc5e1|C:\\\\WINDOWS\\\\System32\\\\combase.dll+cc472|C:\\\\WINDOWS\\\\System32\\\\combase.dll+95f2a|C:\\\\WINDOWS\\\\System32\\\\combase.dll+fb0cc|C:\\\\WINDOWS\\\\System32\\\\combase.dll+4196f|C:\\\\WINDOWS\\\\System32\\\\combase.dll+1d277|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+86647|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+318b4|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+3267a|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+1fa53|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+2fe1c\\r\\nSourceUser: NT AUTHORITY\\\\SYSTEM\\r\\nTargetUser: NT AUTHORITY\\\\SYSTEM\\\"\"},\"eventdata\":{\"ruleName\":\"Sysmon_EID10_ProcessAccess_LSASS\",\"utcTime\":\"2026-11-30 23:49:03.438\",\"sourceProcessGUID\":\"{527729bb-0b54-6b0e-8000-000000000800}\",\"sourceProcessId\":\"4984\",\"sourceThreadId\":\"7788\",\"sourceImage\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\svchost.exe\",\"targetProcessGUID\":\"{527729bb-0b29-6b0e-0c00-000000000800}\",\"targetProcessId\":\"820\",\"targetImage\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\lsass.exe\",\"grantedAccess\":\"0x101000\",\"callTrace\":\"C:\\\\\\\\WINDOWS\\\\\\\\SYSTEM32\\\\\\\\ntdll.dll+1674f4|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+8cdae|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+122b09|c:\\\\\\\\windows\\\\\\\\system32\\\\\\\\tokenbroker.dll+2000d|c:\\\\\\\\windows\\\\\\\\system32\\\\\\\\tokenbroker.dll+2c700|c:\\\\\\\\windows\\\\\\\\system32\\\\\\\\tokenbroker.dll+2bf5c|c:\\\\\\\\windows\\\\\\\\system32\\\\\\\\tokenbroker.dll+2bde1|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+d2c73|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+4c4ed|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+4bf04|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+94463|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+93ee7|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+936b8|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+cc5e1|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+cc472|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+95f2a|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+fb0cc|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+4196f|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\combase.dll+1d277|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+86647|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+318b4|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+3267a|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+1fa53|C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\RPCRT4.dll+2fe1c\",\"sourceUser\":\"NT AUTHORITY\\\\\\\\SYSTEM\",\"targetUser\":\"NT AUTHORITY\\\\\\\\SYSTEM\"}}}",
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "data": {
+            "win": {
+              "system": {
+                "providerName": "Microsoft-Windows-Sysmon",
+                "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "eventID": "10",
+                "version": "3",
+                "level": "4",
+                "task": "10",
+                "opcode": "0",
+                "keywords": "0x8000000000000000",
+                "systemTime": "2026-11-30T23:49:03.4657189Z",
+                "eventRecordID": "4162",
+                "processID": "3104",
+                "threadID": "4296",
+                "channel": "Microsoft-Windows-Sysmon/Operational",
+                "computer": "WIN11-SOC-01",
+                "severityValue": "INFORMATION",
+                "message": "\"Process accessed:\r\nRuleName: Sysmon_EID10_ProcessAccess_LSASS\r\nUtcTime: 2026-11-30 23:49:03.438\r\nSourceProcessGUID: {527729bb-0b54-6b0e-8000-000000000800}\r\nSourceProcessId: 4984\r\nSourceThreadId: 7788\r\nSourceImage: C:\\WINDOWS\\system32\\svchost.exe\r\nTargetProcessGUID: {527729bb-0b29-6b0e-0c00-000000000800}\r\nTargetProcessId: 820\r\nTargetImage: C:\\WINDOWS\\system32\\lsass.exe\r\nGrantedAccess: 0x101000\r\nCallTrace: C:\\WINDOWS\\SYSTEM32\\ntdll.dll+1674f4|C:\\WINDOWS\\System32\\RPCRT4.dll+8cdae|C:\\WINDOWS\\System32\\combase.dll+122b09|c:\\windows\\system32\\tokenbroker.dll+2000d|c:\\windows\\system32\\tokenbroker.dll+2c700|c:\\windows\\system32\\tokenbroker.dll+2bf5c|c:\\windows\\system32\\tokenbroker.dll+2bde1|C:\\WINDOWS\\System32\\RPCRT4.dll+d2c73|C:\\WINDOWS\\System32\\RPCRT4.dll+4c4ed|C:\\WINDOWS\\System32\\RPCRT4.dll+4bf04|C:\\WINDOWS\\System32\\combase.dll+94463|C:\\WINDOWS\\System32\\combase.dll+93ee7|C:\\WINDOWS\\System32\\combase.dll+936b8|C:\\WINDOWS\\System32\\combase.dll+cc5e1|C:\\WINDOWS\\System32\\combase.dll+cc472|C:\\WINDOWS\\System32\\combase.dll+95f2a|C:\\WINDOWS\\System32\\combase.dll+fb0cc|C:\\WINDOWS\\System32\\combase.dll+4196f|C:\\WINDOWS\\System32\\combase.dll+1d277|C:\\WINDOWS\\System32\\RPCRT4.dll+86647|C:\\WINDOWS\\System32\\RPCRT4.dll+318b4|C:\\WINDOWS\\System32\\RPCRT4.dll+3267a|C:\\WINDOWS\\System32\\RPCRT4.dll+1fa53|C:\\WINDOWS\\System32\\RPCRT4.dll+2fe1c\r\nSourceUser: NT AUTHORITY\\SYSTEM\r\nTargetUser: NT AUTHORITY\\SYSTEM\""
+              },
+              "eventdata": {
+                "ruleName": "Sysmon_EID10_ProcessAccess_LSASS",
+                "utcTime": "2026-11-30 23:49:03.438",
+                "sourceProcessGUID": "{527729bb-0b54-6b0e-8000-000000000800}",
+                "sourceProcessId": "4984",
+                "sourceThreadId": "7788",
+                "sourceImage": "C:\\\\WINDOWS\\\\system32\\\\svchost.exe",
+                "targetProcessGUID": "{527729bb-0b29-6b0e-0c00-000000000800}",
+                "targetProcessId": "820",
+                "targetImage": "C:\\\\WINDOWS\\\\system32\\\\lsass.exe",
+                "grantedAccess": "0x101000",
+                "callTrace": "C:\\\\WINDOWS\\\\SYSTEM32\\\\ntdll.dll+1674f4|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+8cdae|C:\\\\WINDOWS\\\\System32\\\\combase.dll+122b09|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2000d|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2c700|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2bf5c|c:\\\\windows\\\\system32\\\\tokenbroker.dll+2bde1|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+d2c73|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+4c4ed|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+4bf04|C:\\\\WINDOWS\\\\System32\\\\combase.dll+94463|C:\\\\WINDOWS\\\\System32\\\\combase.dll+93ee7|C:\\\\WINDOWS\\\\System32\\\\combase.dll+936b8|C:\\\\WINDOWS\\\\System32\\\\combase.dll+cc5e1|C:\\\\WINDOWS\\\\System32\\\\combase.dll+cc472|C:\\\\WINDOWS\\\\System32\\\\combase.dll+95f2a|C:\\\\WINDOWS\\\\System32\\\\combase.dll+fb0cc|C:\\\\WINDOWS\\\\System32\\\\combase.dll+4196f|C:\\\\WINDOWS\\\\System32\\\\combase.dll+1d277|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+86647|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+318b4|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+3267a|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+1fa53|C:\\\\WINDOWS\\\\System32\\\\RPCRT4.dll+2fe1c",
+                "sourceUser": "NT AUTHORITY\\\\SYSTEM",
+                "targetUser": "NT AUTHORITY\\\\SYSTEM"
+              }
+            }
+          },
+          "location": "EventChannel"
+        }
+      ]
+    },
+    {
+      "id": "BENIGN-T1547.001",
+      "tecnica": "T1547.001",
+      "regla_bajo_prueba": "100003",
+      "origen": "construido",
+      "fuente": "derivado de detections/test-cases/t1547_001_registry_run_key.json, evento 2 (eventRecordID 2748)",
+      "campos_modificados": [
+        "eventdata.ruleName",
+        "eventdata.image",
+        "eventdata.targetObject",
+        "eventdata.details"
+      ],
+      "escenario": "El usuario desactiva el inicio automático de OneDrive desde el Administrador de tareas; Windows guarda el estado en Explorer\\StartupApproved\\Run.",
+      "por_que_se_parece": "Escritura SetValue bajo CurrentVersion en una ruta que contiene '\\Run\\'; una expresión que buscara solo '\\Run\\' dispararía.",
+      "por_que_es_benigno": "StartupApproved\\Run solo guarda si un elemento de inicio está habilitado; no añade ningún programa al arranque.",
+      "nota": "Con la configuración Sysmon actual del laboratorio esta ruta no se registra (EID 13 solo incluye las claves Run); el caso comprueba la precisión del ancla CurrentVersion\\Run para configuraciones más amplias. En la telemetría real del laboratorio no hay ningún otro SetValue benigno en claves Run.",
+      "resultado_esperado": "No dispara 100003 (termina en el puente 100012, nivel 0, en wazuh-logtest).",
+      "eventos": [
+        {
+          "timestamp": "2026-11-30T19:15:21.765+0000",
+          "agent": {
+            "id": "003",
+            "name": "win-soc-endpoint",
+            "ip": "192.168.56.101"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1796066121.2556037",
+          "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"13\",\"version\":\"2\",\"level\":\"4\",\"task\":\"13\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:19.9784949Z\",\"eventRecordID\":\"2748\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Registry value set:\\r\\nRuleName: -\\r\\nEventType: SetValue\\r\\nUtcTime: 2026-11-30 19:15:19.976\\r\\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\\r\\nProcessId: 5732\\r\\nImage: C:\\\\Windows\\\\system32\\\\Taskmgr.exe\\r\\nTargetObject: HKU\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\StartupApproved\\\\Run\\\\OneDrive\\r\\nDetails: Binary Data\\r\\nUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"ruleName\":\"-\",\"eventType\":\"SetValue\",\"utcTime\":\"2026-11-30 19:15:19.976\",\"processGuid\":\"{527729bb-cb47-6b0d-2d05-000000000600}\",\"processId\":\"5732\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\system32\\\\\\\\Taskmgr.exe\",\"targetObject\":\"HKU\\\\\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\\\\\Software\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\CurrentVersion\\\\\\\\Explorer\\\\\\\\StartupApproved\\\\\\\\Run\\\\\\\\OneDrive\",\"details\":\"Binary Data\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "data": {
+            "win": {
+              "system": {
+                "providerName": "Microsoft-Windows-Sysmon",
+                "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "eventID": "13",
+                "version": "2",
+                "level": "4",
+                "task": "13",
+                "opcode": "0",
+                "keywords": "0x8000000000000000",
+                "systemTime": "2026-11-30T19:15:19.9784949Z",
+                "eventRecordID": "2748",
+                "processID": "5140",
+                "threadID": "4856",
+                "channel": "Microsoft-Windows-Sysmon/Operational",
+                "computer": "WIN11-SOC-01",
+                "severityValue": "INFORMATION",
+                "message": "\"Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2026-11-30 19:15:19.976\r\nProcessGuid: {527729bb-cb47-6b0d-2d05-000000000600}\r\nProcessId: 5732\r\nImage: C:\\Windows\\system32\\Taskmgr.exe\r\nTargetObject: HKU\\S-1-5-21-3623811015-3361044348-30300820-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run\\OneDrive\r\nDetails: Binary Data\r\nUser: WIN11-SOC-01\\corp_user\""
+              },
+              "eventdata": {
+                "ruleName": "-",
+                "eventType": "SetValue",
+                "utcTime": "2026-11-30 19:15:19.976",
+                "processGuid": "{527729bb-cb47-6b0d-2d05-000000000600}",
+                "processId": "5732",
+                "image": "C:\\\\Windows\\\\system32\\\\Taskmgr.exe",
+                "targetObject": "HKU\\\\S-1-5-21-3623811015-3361044348-30300820-1001\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\StartupApproved\\\\Run\\\\OneDrive",
+                "details": "Binary Data",
+                "user": "WIN11-SOC-01\\\\corp_user"
+              }
+            }
+          },
+          "location": "EventChannel"
+        }
+      ]
+    },
+    {
+      "id": "BENIGN-T1053.005",
+      "tecnica": "T1053.005",
+      "regla_bajo_prueba": "100004",
+      "origen": "construido",
+      "fuente": "derivado de detections/test-cases/t1053_005_scheduled_task.json, evento 1 (Sysmon EID 1)",
+      "campos_modificados": [
+        "eventdata.commandLine"
+      ],
+      "escenario": "Un administrador programa con schtasks /create la comprobación diaria del actualizador de Edge (binario firmado en Program Files).",
+      "por_que_se_parece": "Mismo binario (schtasks.exe), mismo verbo /create, acción /tr con una ruta entre comillas y ejecución diaria.",
+      "por_que_es_benigno": "La acción apunta a un binario firmado en Program Files (x86), que un usuario sin privilegios no puede modificar; no usa intérpretes ni rutas escribibles por el usuario.",
+      "resultado_esperado": "No dispara 100004 (termina en el puente 100010, nivel 0, en wazuh-logtest).",
+      "eventos": [
+        {
+          "timestamp": "2026-11-30T19:15:24.504+0000",
+          "agent": {
+            "id": "003",
+            "name": "win-soc-endpoint",
+            "ip": "192.168.56.101"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1796066124.2565746",
+          "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Sysmon\",\"providerGuid\":\"{5770385f-c22a-43e0-bf4c-06f5698ffbd9}\",\"eventID\":\"1\",\"version\":\"5\",\"level\":\"4\",\"task\":\"1\",\"opcode\":\"0\",\"keywords\":\"0x8000000000000000\",\"systemTime\":\"2026-11-30T19:15:23.1067326Z\",\"eventRecordID\":\"2754\",\"processID\":\"5140\",\"threadID\":\"4856\",\"channel\":\"Microsoft-Windows-Sysmon/Operational\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"INFORMATION\",\"message\":\"\\\"Process Create:\\r\\nRuleName: -\\r\\nUtcTime: 2026-11-30 19:15:23.095\\r\\nProcessGuid: {527729bb-cb4b-6b0d-3005-000000000600}\\r\\nProcessId: 9552\\r\\nImage: C:\\\\Windows\\\\System32\\\\schtasks.exe\\r\\nFileVersion: 10.0.26100.6725 (WinBuild.160101.0800)\\r\\nDescription: Task Scheduler Configuration Tool\\r\\nProduct: Microsoft® Windows® Operating System\\r\\nCompany: Microsoft Corporation\\r\\nOriginalFileName: schtasks.exe\\r\\nCommandLine: \\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn \\\"CorpEdgeUpdateCheck\\\" /tr \\\"\\\\\\\"C:\\\\Program Files (x86)\\\\Microsoft\\\\EdgeUpdate\\\\MicrosoftEdgeUpdate.exe\\\\\\\" /ua /installsource scheduler\\\" /sc DAILY /st 09:00 /ru SYSTEM /f\\r\\nCurrentDirectory: C:\\\\WINDOWS\\\\system32\\\\\\r\\nUser: WIN11-SOC-01\\\\corp_user\\r\\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\\r\\nLogonId: 0x4FDC7\\r\\nTerminalSessionId: 1\\r\\nIntegrityLevel: High\\r\\nHashes: SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\\r\\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\\r\\nParentProcessId: 9012\\r\\nParentImage: C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\r\\nParentCommandLine: \\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" \\r\\nParentUser: WIN11-SOC-01\\\\corp_user\\\"\"},\"eventdata\":{\"utcTime\":\"2026-11-30 19:15:23.095\",\"processGuid\":\"{527729bb-cb4b-6b0d-3005-000000000600}\",\"processId\":\"9552\",\"image\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\schtasks.exe\",\"fileVersion\":\"10.0.26100.6725 (WinBuild.160101.0800)\",\"description\":\"Task Scheduler Configuration Tool\",\"product\":\"Microsoft® Windows® Operating System\",\"company\":\"Microsoft Corporation\",\"originalFileName\":\"schtasks.exe\",\"commandLine\":\"\\\\\\\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\schtasks.exe\\\\\\\" /create /tn \\\\\\\"CorpEdgeUpdateCheck\\\\\\\" /tr \\\\\\\"\\\\\\\\\\\\\\\"C:\\\\\\\\Program Files (x86)\\\\\\\\Microsoft\\\\\\\\EdgeUpdate\\\\\\\\MicrosoftEdgeUpdate.exe\\\\\\\\\\\\\\\" /ua /installsource scheduler\\\\\\\" /sc DAILY /st 09:00 /ru SYSTEM /f\",\"currentDirectory\":\"C:\\\\\\\\WINDOWS\\\\\\\\system32\\\\\\\\\",\"user\":\"WIN11-SOC-01\\\\\\\\corp_user\",\"logonGuid\":\"{527729bb-e300-6b08-c7fd-040000000000}\",\"logonId\":\"0x4fdc7\",\"terminalSessionId\":\"1\",\"integrityLevel\":\"High\",\"hashes\":\"SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\",\"parentProcessGuid\":\"{527729bb-e338-6b08-a800-000000000600}\",\"parentProcessId\":\"9012\",\"parentImage\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"parentCommandLine\":\"\\\\\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\\\\\"\",\"parentUser\":\"WIN11-SOC-01\\\\\\\\corp_user\"}}}",
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "data": {
+            "win": {
+              "system": {
+                "providerName": "Microsoft-Windows-Sysmon",
+                "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "eventID": "1",
+                "version": "5",
+                "level": "4",
+                "task": "1",
+                "opcode": "0",
+                "keywords": "0x8000000000000000",
+                "systemTime": "2026-11-30T19:15:23.1067326Z",
+                "eventRecordID": "2754",
+                "processID": "5140",
+                "threadID": "4856",
+                "channel": "Microsoft-Windows-Sysmon/Operational",
+                "computer": "WIN11-SOC-01",
+                "severityValue": "INFORMATION",
+                "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-11-30 19:15:23.095\r\nProcessGuid: {527729bb-cb4b-6b0d-3005-000000000600}\r\nProcessId: 9552\r\nImage: C:\\Windows\\System32\\schtasks.exe\r\nFileVersion: 10.0.26100.6725 (WinBuild.160101.0800)\r\nDescription: Task Scheduler Configuration Tool\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: schtasks.exe\r\nCommandLine: \"C:\\WINDOWS\\system32\\schtasks.exe\" /create /tn \"CorpEdgeUpdateCheck\" /tr \"\\\"C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe\\\" /ua /installsource scheduler\" /sc DAILY /st 09:00 /ru SYSTEM /f\r\nCurrentDirectory: C:\\WINDOWS\\system32\\\r\nUser: WIN11-SOC-01\\corp_user\r\nLogonGuid: {527729bb-e300-6b08-c7fd-040000000000}\r\nLogonId: 0x4FDC7\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D\r\nParentProcessGuid: {527729bb-e338-6b08-a800-000000000600}\r\nParentProcessId: 9012\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \r\nParentUser: WIN11-SOC-01\\corp_user\""
+              },
+              "eventdata": {
+                "utcTime": "2026-11-30 19:15:23.095",
+                "processGuid": "{527729bb-cb4b-6b0d-3005-000000000600}",
+                "processId": "9552",
+                "image": "C:\\\\Windows\\\\System32\\\\schtasks.exe",
+                "fileVersion": "10.0.26100.6725 (WinBuild.160101.0800)",
+                "description": "Task Scheduler Configuration Tool",
+                "product": "Microsoft® Windows® Operating System",
+                "company": "Microsoft Corporation",
+                "originalFileName": "schtasks.exe",
+                "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn \\\"CorpEdgeUpdateCheck\\\" /tr \\\"\\\\\\\"C:\\\\Program Files (x86)\\\\Microsoft\\\\EdgeUpdate\\\\MicrosoftEdgeUpdate.exe\\\\\\\" /ua /installsource scheduler\\\" /sc DAILY /st 09:00 /ru SYSTEM /f",
+                "currentDirectory": "C:\\\\WINDOWS\\\\system32\\\\",
+                "user": "WIN11-SOC-01\\\\corp_user",
+                "logonGuid": "{527729bb-e300-6b08-c7fd-040000000000}",
+                "logonId": "0x4fdc7",
+                "terminalSessionId": "1",
+                "integrityLevel": "High",
+                "hashes": "SHA256=B96AF3066F0B9DE8A460F77BAAE006C5372A266BE18C561DAA7C7AE8635D399D",
+                "parentProcessGuid": "{527729bb-e338-6b08-a800-000000000600}",
+                "parentProcessId": "9012",
+                "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "parentCommandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\"",
+                "parentUser": "WIN11-SOC-01\\\\corp_user"
+              }
+            }
+          },
+          "location": "EventChannel"
+        }
+      ]
+    },
+    {
+      "id": "BENIGN-T1053.005-4698",
+      "tecnica": "T1053.005",
+      "regla_bajo_prueba": "100014",
+      "origen": "real",
+      "fuente": "archives 2026-11-30, Security 4698, eventRecordID 29270",
+      "escenario": "Windows registra la tarea del sistema \\Microsoft\\Windows\\PushToInstall\\LoginCheck.",
+      "por_que_se_parece": "Mismo evento (4698, tarea creada) y una acción que ejecuta un binario con parámetros.",
+      "por_que_es_benigno": "La acción es %windir%\\system32\\sc.exe, un binario del sistema en una ruta protegida, registrada por la cuenta SYSTEM.",
+      "resultado_esperado": "No dispara 100014 (termina en el puente 100013, nivel 0, en wazuh-logtest).",
+      "eventos": [
+        {
+          "timestamp": "2026-11-30T23:47:11.733+0000",
+          "rule": {
+            "level": 4,
+            "description": "A scheduled task was created",
+            "id": "60228",
+            "mitre": {
+              "id": [
+                "T1053"
+              ],
+              "tactic": [
+                "Execution",
+                "Persistence",
+                "Privilege Escalation"
+              ],
+              "technique": [
+                "Scheduled Task/Job"
+              ]
+            },
+            "firedtimes": 1,
+            "mail": false,
+            "groups": [
+              "windows",
+              "windows_security",
+              "ipsec"
+            ]
+          },
+          "agent": {
+            "id": "003",
+            "name": "win-soc-endpoint",
+            "ip": "192.168.56.101"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1796082431.6893810",
+          "full_log": "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4698\",\"version\":\"1\",\"level\":\"0\",\"task\":\"12804\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-11-30T23:47:08.0922527Z\",\"eventRecordID\":\"29270\",\"processID\":\"820\",\"threadID\":\"900\",\"channel\":\"Security\",\"computer\":\"WIN11-SOC-01\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"Se creó una tarea programada.\\r\\n\\r\\nSujeto:\\r\\n\\tId. de seguridad:\\t\\tS-1-5-18\\r\\n\\tNombre de cuenta:\\t\\tWIN11-SOC-01$\\r\\n\\tDominio de cuenta:\\t\\tWORKGROUP\\r\\n\\tId. de inicio de sesión:\\t\\t0x3E7\\r\\n\\r\\nInformación de la tarea:\\r\\n\\tNombre de la tarea: \\t\\t\\\\Microsoft\\\\Windows\\\\PushToInstall\\\\LoginCheck\\r\\n\\tContenido de la tarea: \\t\\t<?xml version=\\\"1.0\\\" encoding=\\\"UTF-16\\\"?>\\r\\n<Task version=\\\"1.6\\\" xmlns=\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\">\\r\\n  <RegistrationInfo>\\r\\n    <URI>\\\\Microsoft\\\\Windows\\\\PushToInstall\\\\LoginCheck</URI>\\r\\n    <SecurityDescriptor>D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;SU)</SecurityDescriptor>\\r\\n    <Version>1.0</Version>\\r\\n  </RegistrationInfo>\\r\\n  <Settings>\\r\\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\\r\\n    <Enabled>true</Enabled>\\r\\n    <AllowStartOnDemand>true</AllowStartOnDemand>\\r\\n    <MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>\\r\\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\\r\\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\\r\\n    <StartWhenAvailable>true</StartWhenAvailable>\\r\\n    <WakeToRun>false</WakeToRun>\\r\\n    <RunOnlyIfIdle>false</RunOnlyIfIdle>\\r\\n    <DisallowStartOnRemoteAppSession>true</DisallowStartOnRemoteAppSession>\\r\\n    <Hidden>false</Hidden>\\r\\n    <RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>\\r\\n    <AllowHardTerminate>true</AllowHardTerminate>\\r\\n    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>\\r\\n  </Settings>\\r\\n  <Triggers>\\r\\n    <LogonTrigger>\\r\\n      <Enabled>true</Enabled>\\r\\n      <Delay>PT30M</Delay>\\r\\n    </LogonTrigger>\\r\\n  </Triggers>\\r\\n  <Principals>\\r\\n    <Principal id=\\\"LocalSystem\\\">\\r\\n      <UserId>S-1-5-18</UserId>\\r\\n      <RunLevel>HighestAvailable</RunLevel>\\r\\n      <LogonType>InteractiveToken</LogonType>\\r\\n    </Principal>\\r\\n  </Principals>\\r\\n  <Actions Context=\\\"LocalSystem\\\">\\r\\n    <Exec>\\r\\n      <Command>%windir%\\\\system32\\\\sc.exe</Command>\\r\\n      <Arguments>start pushtoinstall login</Arguments>\\r\\n    </Exec>\\r\\n  </Actions>\\r\\n</Task>\\r\\n\\r\\nOtro tipo de información:\\r\\n\\tProcessCreationTime: \\t\\t1970324836974642\\r\\n\\tClientProcessId: \\t\\t\\t2340\\r\\n\\tParentProcessId: \\t\\t\\t940\\r\\n\\tFQDN: \\t\\t0\\r\\n\\t\\\"\"},\"eventdata\":{\"subjectUserSid\":\"S-1-5-18\",\"subjectUserName\":\"WIN11-SOC-01$\",\"subjectDomainName\":\"WORKGROUP\",\"subjectLogonId\":\"0x3e7\",\"taskName\":\"\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\PushToInstall\\\\\\\\LoginCheck\",\"taskContent\":\"&lt;?xml version=\\\\\\\"1.0\\\\\\\" encoding=\\\\\\\"UTF-16\\\\\\\"?&gt;  &lt;Task version=\\\\\\\"1.6\\\\\\\" xmlns=\\\\\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\\\\\"&gt;    &lt;RegistrationInfo&gt;      &lt;URI&gt;\\\\\\\\Microsoft\\\\\\\\Windows\\\\\\\\PushToInstall\\\\\\\\LoginCheck&lt;/URI&gt;      &lt;SecurityDescriptor&gt;D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;SU)&lt;/SecurityDescriptor&gt;      &lt;Version&gt;1.0&lt;/Version&gt;    &lt;/RegistrationInfo&gt;    &lt;Settings&gt;      &lt;UseUnifiedSchedulingEngine&gt;true&lt;/UseUnifiedSchedulingEngine&gt;      &lt;Enabled&gt;true&lt;/Enabled&gt;      &lt;AllowStartOnDemand&gt;true&lt;/AllowStartOnDemand&gt;      &lt;MultipleInstancesPolicy&gt;Parallel&lt;/MultipleInstancesPolicy&gt;      &lt;DisallowStartIfOnBatteries&gt;false&lt;/DisallowStartIfOnBatteries&gt;      &lt;StopIfGoingOnBatteries&gt;false&lt;/StopIfGoingOnBatteries&gt;      &lt;StartWhenAvailable&gt;true&lt;/StartWhenAvailable&gt;      &lt;WakeToRun&gt;false&lt;/WakeToRun&gt;      &lt;RunOnlyIfIdle&gt;false&lt;/RunOnlyIfIdle&gt;      &lt;DisallowStartOnRemoteAppSession&gt;true&lt;/DisallowStartOnRemoteAppSession&gt;      &lt;Hidden&gt;false&lt;/Hidden&gt;      &lt;RunOnlyIfNetworkAvailable&gt;true&lt;/RunOnlyIfNetworkAvailable&gt;      &lt;AllowHardTerminate&gt;true&lt;/AllowHardTerminate&gt;      &lt;ExecutionTimeLimit&gt;PT1H&lt;/ExecutionTimeLimit&gt;    &lt;/Settings&gt;    &lt;Triggers&gt;      &lt;LogonTrigger&gt;        &lt;Enabled&gt;true&lt;/Enabled&gt;        &lt;Delay&gt;PT30M&lt;/Delay&gt;      &lt;/LogonTrigger&gt;    &lt;/Triggers&gt;    &lt;Principals&gt;      &lt;Principal id=\\\\\\\"LocalSystem\\\\\\\"&gt;        &lt;UserId&gt;S-1-5-18&lt;/UserId&gt;        &lt;RunLevel&gt;HighestAvailable&lt;/RunLevel&gt;        &lt;LogonType&gt;InteractiveToken&lt;/LogonType&gt;      &lt;/Principal&gt;    &lt;/Principals&gt;    &lt;Actions Context=\\\\\\\"LocalSystem\\\\\\\"&gt;      &lt;Exec&gt;        &lt;Command&gt;%windir%\\\\\\\\system32\\\\\\\\sc.exe&lt;/Command&gt;        &lt;Arguments&gt;start pushtoinstall login&lt;/Arguments&gt;      &lt;/Exec&gt;    &lt;/Actions&gt;  &lt;/Task&gt;\",\"clientProcessStartKey\":\"1970324836974642\",\"clientProcessId\":\"2340\",\"parentProcessId\":\"940\",\"rpcCallClientLocality\":\"0\",\"fQDN\":\"WIN11-SOC-01\"}}}",
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "data": {
+            "win": {
+              "system": {
+                "providerName": "Microsoft-Windows-Security-Auditing",
+                "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "eventID": "4698",
+                "version": "1",
+                "level": "0",
+                "task": "12804",
+                "opcode": "0",
+                "keywords": "0x8020000000000000",
+                "systemTime": "2026-11-30T23:47:08.0922527Z",
+                "eventRecordID": "29270",
+                "processID": "820",
+                "threadID": "900",
+                "channel": "Security",
+                "computer": "WIN11-SOC-01",
+                "severityValue": "AUDIT_SUCCESS",
+                "message": "\"Se creó una tarea programada.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-18\r\n\tNombre de cuenta:\t\tWIN11-SOC-01$\r\n\tDominio de cuenta:\t\tWORKGROUP\r\n\tId. de inicio de sesión:\t\t0x3E7\r\n\r\nInformación de la tarea:\r\n\tNombre de la tarea: \t\t\\Microsoft\\Windows\\PushToInstall\\LoginCheck\r\n\tContenido de la tarea: \t\t<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.6\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n  <RegistrationInfo>\r\n    <URI>\\Microsoft\\Windows\\PushToInstall\\LoginCheck</URI>\r\n    <SecurityDescriptor>D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;SU)</SecurityDescriptor>\r\n    <Version>1.0</Version>\r\n  </RegistrationInfo>\r\n  <Settings>\r\n    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>\r\n    <Enabled>true</Enabled>\r\n    <AllowStartOnDemand>true</AllowStartOnDemand>\r\n    <MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>\r\n    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\r\n    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\r\n    <StartWhenAvailable>true</StartWhenAvailable>\r\n    <WakeToRun>false</WakeToRun>\r\n    <RunOnlyIfIdle>false</RunOnlyIfIdle>\r\n    <DisallowStartOnRemoteAppSession>true</DisallowStartOnRemoteAppSession>\r\n    <Hidden>false</Hidden>\r\n    <RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>\r\n    <AllowHardTerminate>true</AllowHardTerminate>\r\n    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>\r\n  </Settings>\r\n  <Triggers>\r\n    <LogonTrigger>\r\n      <Enabled>true</Enabled>\r\n      <Delay>PT30M</Delay>\r\n    </LogonTrigger>\r\n  </Triggers>\r\n  <Principals>\r\n    <Principal id=\"LocalSystem\">\r\n      <UserId>S-1-5-18</UserId>\r\n      <RunLevel>HighestAvailable</RunLevel>\r\n      <LogonType>InteractiveToken</LogonType>\r\n    </Principal>\r\n  </Principals>\r\n  <Actions Context=\"LocalSystem\">\r\n    <Exec>\r\n      <Command>%windir%\\system32\\sc.exe</Command>\r\n      <Arguments>start pushtoinstall login</Arguments>\r\n    </Exec>\r\n  </Actions>\r\n</Task>\r\n\r\nOtro tipo de información:\r\n\tProcessCreationTime: \t\t1970324836974642\r\n\tClientProcessId: \t\t\t2340\r\n\tParentProcessId: \t\t\t940\r\n\tFQDN: \t\t0\r\n\t\""
+              },
+              "eventdata": {
+                "subjectUserSid": "S-1-5-18",
+                "subjectUserName": "WIN11-SOC-01$",
+                "subjectDomainName": "WORKGROUP",
+                "subjectLogonId": "0x3e7",
+                "taskName": "\\\\Microsoft\\\\Windows\\\\PushToInstall\\\\LoginCheck",
+                "taskContent": "&lt;?xml version=\\\"1.0\\\" encoding=\\\"UTF-16\\\"?&gt;  &lt;Task version=\\\"1.6\\\" xmlns=\\\"http://schemas.microsoft.com/windows/2004/02/mit/task\\\"&gt;    &lt;RegistrationInfo&gt;      &lt;URI&gt;\\\\Microsoft\\\\Windows\\\\PushToInstall\\\\LoginCheck&lt;/URI&gt;      &lt;SecurityDescriptor&gt;D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;SU)&lt;/SecurityDescriptor&gt;      &lt;Version&gt;1.0&lt;/Version&gt;    &lt;/RegistrationInfo&gt;    &lt;Settings&gt;      &lt;UseUnifiedSchedulingEngine&gt;true&lt;/UseUnifiedSchedulingEngine&gt;      &lt;Enabled&gt;true&lt;/Enabled&gt;      &lt;AllowStartOnDemand&gt;true&lt;/AllowStartOnDemand&gt;      &lt;MultipleInstancesPolicy&gt;Parallel&lt;/MultipleInstancesPolicy&gt;      &lt;DisallowStartIfOnBatteries&gt;false&lt;/DisallowStartIfOnBatteries&gt;      &lt;StopIfGoingOnBatteries&gt;false&lt;/StopIfGoingOnBatteries&gt;      &lt;StartWhenAvailable&gt;true&lt;/StartWhenAvailable&gt;      &lt;WakeToRun&gt;false&lt;/WakeToRun&gt;      &lt;RunOnlyIfIdle&gt;false&lt;/RunOnlyIfIdle&gt;      &lt;DisallowStartOnRemoteAppSession&gt;true&lt;/DisallowStartOnRemoteAppSession&gt;      &lt;Hidden&gt;false&lt;/Hidden&gt;      &lt;RunOnlyIfNetworkAvailable&gt;true&lt;/RunOnlyIfNetworkAvailable&gt;      &lt;AllowHardTerminate&gt;true&lt;/AllowHardTerminate&gt;      &lt;ExecutionTimeLimit&gt;PT1H&lt;/ExecutionTimeLimit&gt;    &lt;/Settings&gt;    &lt;Triggers&gt;      &lt;LogonTrigger&gt;        &lt;Enabled&gt;true&lt;/Enabled&gt;        &lt;Delay&gt;PT30M&lt;/Delay&gt;      &lt;/LogonTrigger&gt;    &lt;/Triggers&gt;    &lt;Principals&gt;      &lt;Principal id=\\\"LocalSystem\\\"&gt;        &lt;UserId&gt;S-1-5-18&lt;/UserId&gt;        &lt;RunLevel&gt;HighestAvailable&lt;/RunLevel&gt;        &lt;LogonType&gt;InteractiveToken&lt;/LogonType&gt;      &lt;/Principal&gt;    &lt;/Principals&gt;    &lt;Actions Context=\\\"LocalSystem\\\"&gt;      &lt;Exec&gt;        &lt;Command&gt;%windir%\\\\system32\\\\sc.exe&lt;/Command&gt;        &lt;Arguments&gt;start pushtoinstall login&lt;/Arguments&gt;      &lt;/Exec&gt;    &lt;/Actions&gt;  &lt;/Task&gt;",
+                "clientProcessStartKey": "1970324836974642",
+                "clientProcessId": "2340",
+                "parentProcessId": "940",
+                "rpcCallClientLocality": "0",
+                "fQDN": "WIN11-SOC-01"
+              }
+            }
+          },
+          "location": "EventChannel"
+        }
+      ]
+    },
+    {
+      "id": "BENIGN-T1110.001",
+      "tecnica": "T1110.001",
+      "regla_bajo_prueba": "100005 y 100015",
+      "origen": "real",
+      "fuente": "archives 2026-11-26 (sshd[618]) y 2026-11-27 (sshd[1315]), /var/log/auth.log de soc-linux-endpoint",
+      "escenario": "Dos inicios de sesión aislados de la cuenta de pruebas soc_audit_target con la contraseña equivocada, cada uno seguido del cierre de la conexión.",
+      "por_que_se_parece": "Mismo servicio (sshd), mismo tipo de línea (Failed password) y la misma IP de origen en ambos intentos.",
+      "por_que_es_benigno": "Son dos fallos aislados, muy por debajo del umbral de 6 fallos en 60 segundos. En la prueba se procesan seguidos en una sola sesión, un escenario más exigente que el real (estaban separados por un día).",
+      "resultado_esperado": "Los fallos individuales generan las reglas nativas de nivel bajo (5760, 5503); no dispara 100005 ni 100015.",
+      "eventos": [
+        {
+          "timestamp": "2026-11-26T23:16:58.943+0000",
+          "rule": {
+            "level": 5,
+            "description": "sshd: authentication failed.",
+            "id": "5760",
+            "mitre": {
+              "id": [
+                "T1110.001",
+                "T1021.004"
+              ],
+              "tactic": [
+                "Credential Access",
+                "Lateral Movement"
+              ],
+              "technique": [
+                "Password Guessing",
+                "SSH"
+              ]
+            },
+            "firedtimes": 1,
+            "mail": false,
+            "groups": [
+              "syslog",
+              "sshd",
+              "authentication_failed"
+            ],
+            "gdpr": [
+              "IV_35.7.d",
+              "IV_32.2"
+            ],
+            "gpg13": [
+              "7.1"
+            ],
+            "hipaa": [
+              "164.312.b"
+            ],
+            "nist_800_53": [
+              "AU.14",
+              "AC.7"
+            ],
+            "pci_dss": [
+              "10.2.4",
+              "10.2.5"
+            ],
+            "tsc": [
+              "CC6.1",
+              "CC6.8",
+              "CC7.2",
+              "CC7.3"
+            ]
+          },
+          "agent": {
+            "id": "002",
+            "name": "soc-linux-endpoint"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795735018.722462",
+          "full_log": "2026-11-26T23:16:58.799052+00:00 soc-linux-endpoint sshd[618]: Failed password for soc_audit_target from 127.0.0.1 port 37532 ssh2",
+          "predecoder": {
+            "program_name": "sshd",
+            "timestamp": "2026-11-26T23:16:58.799052+00:00"
+          },
+          "decoder": {
+            "parent": "sshd",
+            "name": "sshd"
+          },
+          "data": {
+            "srcip": "127.0.0.1",
+            "srcport": "37532",
+            "dstuser": "soc_audit_target"
+          },
+          "location": "/var/log/auth.log"
+        },
+        {
+          "timestamp": "2026-11-26T23:17:00.948+0000",
+          "agent": {
+            "id": "002",
+            "name": "soc-linux-endpoint"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795735020.722808",
+          "full_log": "2026-11-26T23:16:59.103650+00:00 soc-linux-endpoint sshd[618]: Connection closed by authenticating user soc_audit_target 127.0.0.1 port 37532 [preauth]",
+          "predecoder": {
+            "program_name": "sshd",
+            "timestamp": "2026-11-26T23:16:59.103650+00:00"
+          },
+          "decoder": {
+            "name": "sshd"
+          },
+          "location": "/var/log/auth.log"
+        },
+        {
+          "timestamp": "2026-11-27T02:22:35.066+0000",
+          "rule": {
+            "level": 5,
+            "description": "PAM: User login failed.",
+            "id": "5503",
+            "mitre": {
+              "id": [
+                "T1110.001"
+              ],
+              "tactic": [
+                "Credential Access"
+              ],
+              "technique": [
+                "Password Guessing"
+              ]
+            },
+            "firedtimes": 1,
+            "mail": false,
+            "groups": [
+              "pam",
+              "syslog",
+              "authentication_failed"
+            ],
+            "pci_dss": [
+              "10.2.4",
+              "10.2.5"
+            ],
+            "gpg13": [
+              "7.8"
+            ],
+            "gdpr": [
+              "IV_35.7.d",
+              "IV_32.2"
+            ],
+            "hipaa": [
+              "164.312.b"
+            ],
+            "nist_800_53": [
+              "AU.14",
+              "AC.7"
+            ],
+            "tsc": [
+              "CC6.1",
+              "CC6.8",
+              "CC7.2",
+              "CC7.3"
+            ]
+          },
+          "agent": {
+            "id": "002",
+            "name": "soc-linux-endpoint",
+            "ip": "172.19.0.2"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795746155.5842889",
+          "full_log": "2026-11-27T02:22:34.393119+00:00 soc-linux-endpoint sshd[1315]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=soc_audit_target",
+          "predecoder": {
+            "program_name": "sshd",
+            "timestamp": "2026-11-27T02:22:34.393119+00:00"
+          },
+          "decoder": {
+            "name": "pam"
+          },
+          "data": {
+            "srcip": "127.0.0.1",
+            "dstuser": "soc_audit_target",
+            "uid": "0",
+            "euid": "0",
+            "tty": "ssh"
+          },
+          "location": "/var/log/auth.log"
+        },
+        {
+          "timestamp": "2026-11-27T02:22:37.067+0000",
+          "rule": {
+            "level": 5,
+            "description": "sshd: authentication failed.",
+            "id": "5760",
+            "mitre": {
+              "id": [
+                "T1110.001",
+                "T1021.004"
+              ],
+              "tactic": [
+                "Credential Access",
+                "Lateral Movement"
+              ],
+              "technique": [
+                "Password Guessing",
+                "SSH"
+              ]
+            },
+            "firedtimes": 1,
+            "mail": false,
+            "groups": [
+              "syslog",
+              "sshd",
+              "authentication_failed"
+            ],
+            "gdpr": [
+              "IV_35.7.d",
+              "IV_32.2"
+            ],
+            "gpg13": [
+              "7.1"
+            ],
+            "hipaa": [
+              "164.312.b"
+            ],
+            "nist_800_53": [
+              "AU.14",
+              "AC.7"
+            ],
+            "pci_dss": [
+              "10.2.4",
+              "10.2.5"
+            ],
+            "tsc": [
+              "CC6.1",
+              "CC6.8",
+              "CC7.2",
+              "CC7.3"
+            ]
+          },
+          "agent": {
+            "id": "002",
+            "name": "soc-linux-endpoint",
+            "ip": "172.19.0.2"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795746157.5842889",
+          "full_log": "2026-11-27T02:22:36.417008+00:00 soc-linux-endpoint sshd[1315]: Failed password for soc_audit_target from 127.0.0.1 port 42154 ssh2",
+          "predecoder": {
+            "program_name": "sshd",
+            "timestamp": "2026-11-27T02:22:36.417008+00:00"
+          },
+          "decoder": {
+            "parent": "sshd",
+            "name": "sshd"
+          },
+          "data": {
+            "srcip": "127.0.0.1",
+            "srcport": "42154",
+            "dstuser": "soc_audit_target"
+          },
+          "location": "/var/log/auth.log"
+        },
+        {
+          "timestamp": "2026-11-27T02:22:37.067+0000",
+          "agent": {
+            "id": "002",
+            "name": "soc-linux-endpoint",
+            "ip": "172.19.0.2"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "id": "1795746157.5842889",
+          "full_log": "2026-11-27T02:22:36.663906+00:00 soc-linux-endpoint sshd[1315]: Connection closed by authenticating user soc_audit_target 127.0.0.1 port 42154 [preauth]",
+          "predecoder": {
+            "program_name": "sshd",
+            "timestamp": "2026-11-27T02:22:36.663906+00:00"
+          },
+          "decoder": {
+            "name": "sshd"
+          },
+          "location": "/var/log/auth.log"
+        }
+      ]
+    }
+  ]
+}
