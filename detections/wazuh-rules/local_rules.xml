@@ -11,7 +11,8 @@
        100014           Complemento de T1053.005 sobre Security 4698.
        100015           Complemento de T1110.001 para usuarios SSH válidos.
        100016           Agrupador nivel 0 de Policies\Explorer\Run (T1547.001).
-       100017 a 100029  Reservado para excepciones quirúrgicas de la Fase 5.
+       100017 a 100021  Excepciones quirúrgicas de la Fase 5 (nivel 0, hijas).
+       100022 a 100029  Reservado para futuras excepciones quirúrgicas.
        100099           Regla centinela de carga del archivo.
 
      Cómo leer los if_sid de este archivo:
@@ -294,6 +295,166 @@
       <id>T1110.001</id>
     </mitre>
     <group>authentication_failures,</group>
+  </rule>
+
+</group>
+
+<!-- ==========================================================================
+     Excepciones quirúrgicas de calibración — Fase 5 (100017 a 100021, nivel 0)
+     Cada excepción es una regla hija de una regla de detección (o de la nativa
+     92900). Wazuh la evalúa cuando coincide su padre; si cumple TODAS sus
+     condiciones a la vez pasa a ser la regla final del evento, con nivel 0 y sin
+     alerta:
+       1. Ruta completa anclada del proceso origen (^...$), sin comodines de carpeta.
+       2. Cuenta de origen exacta NT AUTHORITY\SYSTEM (reglas sobre LSASS).
+       3. Destino C:\Windows\System32\lsass.exe y máscara GrantedAccess exacta; en
+          100017, clave de registro y comando exactos.
+       4. Pila de llamadas (callTrace) formada solo por módulos de Windows o del
+          propio producto, con al menos un marco del componente esperado.
+     La condición 4 es el control compensatorio ante inyección en un binario
+     firmado: el código en memoria sin módulo en disco aparece como UNKNOWN(...) en
+     la pila y no coincide con la lista de rutas permitidas, así que 100002 sigue
+     alertando. Un módulo ajeno en disco (por ejemplo una DLL en Users\Public)
+     tampoco coincide. El evento silenciado sigue en archives.json (logall_json).
+     Ninguna regla principal se desactiva ni se modifica.
+     Ventanas citadas: L = línea base dedicada (2026-12-01 18:18:35Z a 19:28:25Z),
+     H = histórica (2026-11-30 19:00:00Z a 2026-12-01 00:30:00Z) y V = posterior
+     (2026-12-03 03:00:00Z a 05:19:13Z). Los números de registro son el
+     eventRecordID de Sysmon. Evidencia y riesgo residual: tuning/TUNING_LOG.md.
+     ========================================================================== -->
+<group name="local,soc_lab,soc_lab_tuning,">
+
+  <!-- 100017 — Excepción sobre 100003 (T1547.001): arranque propio de Microsoft Edge.
+       Evidencia: 1 evento en L (registro 2498, 2026-12-01 18:19:27Z). msedge.exe
+       escribe Run\MicrosoftEdgeAutoLaunch_<32 hex> con su propio comando y los
+       indicadores no-startup-window y win-session-start; 100003 alertó en vivo
+       (único falso positivo de L). Edge gestiona esa entrada: msedge.exe la borró
+       con Sysmon 12 el 2026-11-30 23:49:42Z.
+       Condiciones: imagen msedge.exe anclada en Program Files (x86); clave anclada
+       HKU\<SID>\Software\Microsoft\Windows\CurrentVersion\Run\MicrosoftEdgeAutoLaunch_<32 hex>;
+       comando exacto de msedge.exe con los dos indicadores observados.
+       No silencia otro nombre de valor, otra ruta de msedge.exe, otro hive o clave
+       (HKLM, Wow6432Node, RunOnce) ni comandos con argumentos adicionales.
+       Riesgo residual: quien sustituya msedge.exe en Program Files (x86), lo que
+       exige administrador, podría reutilizar esta entrada sin alerta de 100003; el
+       resto de la telemetría (Sysmon 1 con hash, 100004) no se ve afectada. -->
+  <rule id="100017" level="0">
+    <if_sid>100003</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files \(x86\)\\+Microsoft\\+Edge\\+Application\\+msedge\.exe$</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)^HKU\\+S-1-5-21-\d+-\d+-\d+-\d+\\+Software\\+Microsoft\\+Windows\\+CurrentVersion\\+Run\\+MicrosoftEdgeAutoLaunch_[0-9A-F]{32}$</field>
+    <field name="win.eventdata.details" type="pcre2">(?i)^\\?"C:\\+Program Files \(x86\)\\+Microsoft\\+Edge\\+Application\\+msedge\.exe\\?" --no-startup-window --win-session-start$</field>
+    <options>no_full_log</options>
+    <description>SOC Lab excepción 100017 (T1547.001): arranque automático propio de Microsoft Edge (MicrosoftEdgeAutoLaunch) en CurrentVersion\Run.</description>
+  </rule>
+
+  <!-- 100018 — Excepción sobre 100002 (T1003.001): el agente Wazuh abre lsass.exe.
+       Evidencia: 4 eventos en H, en dos ráfagas: 2026-11-30 23:46:56Z (registros
+       3780 con 0x1410 y 3782 con 0x1fffff) y 23:48:18Z (3973 y 3975). Cada ráfaga
+       son tres accesos a lsass.exe en menos de 40 ms, con registros consecutivos:
+       0x1410, 0x1000 y 0x1fffff; alertan el primero y el tercero. Origen siempre
+       wazuh-agent.exe como SYSTEM sin marcos UNKNOWN: en 0x1410 la pila pasa por
+       sysinfo.dll y syscollector.dll del propio agente y en 0x1fffff termina en
+       wazuh-agent.exe. No hay eventos del agente fuera de H (V: ninguno).
+       No está demostrado por qué el agente pide 0x1fffff (PROCESS_ALL_ACCESS): solo
+       que lo solicita código del propio agente. Por eso se exige, además de la
+       pila íntegra, un marco del agente (wazuh-agent.exe, syscollector.dll o
+       sysinfo.dll) y se aceptan únicamente las dos máscaras observadas.
+       Condiciones: ruta anclada de wazuh-agent.exe, SYSTEM, destino anclado,
+       máscara 0x1410 o 0x1fffff, todos los marcos de la pila bajo C:\Windows o
+       C:\Program Files (x86)\ossec-agent y al menos un marco del agente.
+       Riesgo residual: un módulo malicioso cargado desde disco dentro del proceso
+       del agente (por ejemplo una DLL sustituida en ossec-agent, lo que exige
+       administrador) produciría una pila permitida y quedaría silenciado. Controles:
+       permisos de la carpeta del agente y el resto de la telemetría (Sysmon 1, 11, 13). -->
+  <rule id="100018" level="0">
+    <if_sid>100002</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Program Files \(x86\)\\+ossec-agent\\+wazuh-agent\.exe$</field>
+    <field name="win.eventdata.sourceUser" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(?:1410|1fffff)$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)^(?:(?:C:\\+Windows\\+[^|+]+|C:\\+Program Files \(x86\)\\+ossec-agent\\+[^|+]+)\+[0-9a-f]+(?:\(wow64\))?(?:\||$))+$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)\\+ossec-agent\\+(?:wazuh-agent\.exe|syscollector\.dll|sysinfo\.dll)\+</field>
+    <options>no_full_log</options>
+    <description>SOC Lab excepción 100018 (T1003.001): el agente Wazuh (wazuh-agent.exe, SYSTEM) abre lsass.exe con 0x1410 o 0x1fffff desde su propio código.</description>
+  </rule>
+
+  <!-- 100019 — Excepción sobre 100002 (T1003.001): MsMpEng.exe (Microsoft Defender) abre lsass.exe.
+       Evidencia: 1 evento en H (registro 4020, 2026-11-30 23:48:25Z). MsMpEng.exe,
+       SYSTEM, máscara 0x1010, pila solo con ntdll.dll, KERNELBASE.dll y mpengine.dll
+       del almacén de definiciones de Defender. n = 1: se cubre solo lo observado;
+       no se acepta 0x1410 ni la ruta moderna de ProgramData\...\Platform porque
+       no hay eventos que los respalden.
+       Condiciones: ruta anclada C:\Program Files\Windows Defender\MsMpEng.exe, SYSTEM,
+       destino anclado, máscara exacta 0x1010, pila con marcos solo de C:\Windows o de
+       mpengine.dll en Definition Updates\{GUID} y al menos un marco de mpengine.dll.
+       Riesgo residual: la máscara 0x1010 es la clásica de volcado de LSASS; la
+       excepción depende de que MsMpEng.exe no ejecute código ajeno. Un volcado desde
+       otro proceso, o desde MsMpEng.exe con marcos UNKNOWN o sin mpengine.dll, sigue
+       disparando 100002. -->
+  <rule id="100019" level="0">
+    <if_sid>100002</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Program Files\\+Windows Defender\\+MsMpEng\.exe$</field>
+    <field name="win.eventdata.sourceUser" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">^0x1010$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)^(?:(?:C:\\+Windows\\+[^|+]+|C:\\+ProgramData\\+Microsoft\\+Windows Defender\\+Definition Updates\\+\{[0-9A-F-]{36}\}\\+mpengine\.dll)\+[0-9a-f]+(?:\(wow64\))?(?:\||$))+$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)\\+Definition Updates\\+\{[0-9A-F-]{36}\}\\+mpengine\.dll\+</field>
+    <options>no_full_log</options>
+    <description>SOC Lab excepción 100019 (T1003.001): MsMpEng.exe (Microsoft Defender, SYSTEM) abre lsass.exe con 0x1010 desde mpengine.dll.</description>
+  </rule>
+
+  <!-- 100020 — Excepción sobre 100002 (T1003.001): taskhostw.exe abre lsass.exe.
+       Evidencia: 1 evento en H (registro 5066, 2026-11-30 23:59:50Z). taskhostw.exe,
+       SYSTEM, máscara 0x1410, pila íntegra en System32 que pasa por
+       DeviceDirectoryClient.dll y dxdiagn.dll; el motivo funcional del acceso no se
+       determinó. n = 1.
+       taskhostw.exe aloja tareas arbitrarias del Programador de tareas; por eso no
+       basta ruta más máscara: se exigen los dos módulos y que toda la pila sea de Windows.
+       Condiciones: ruta anclada C:\Windows\System32\taskhostw.exe, SYSTEM, destino
+       anclado, máscara exacta 0x1410, todos los marcos bajo C:\Windows, y marcos de
+       System32\DeviceDirectoryClient.dll y System32\dxdiagn.dll.
+       Riesgo residual: una tarea maliciosa alojada en taskhostw.exe que además pase
+       por esos dos módulos del sistema; un volcado con comsvcs.dll, dbghelp.dll o
+       código propio no los incluye y sigue disparando 100002. -->
+  <rule id="100020" level="0">
+    <if_sid>100002</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+taskhostw\.exe$</field>
+    <field name="win.eventdata.sourceUser" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">^0x1410$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)^(?:C:\\+Windows\\+[^|+]+\+[0-9a-f]+(?:\(wow64\))?(?:\||$))+$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)\\+System32\\+DeviceDirectoryClient\.dll\+</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)\\+System32\\+dxdiagn\.dll\+</field>
+    <options>no_full_log</options>
+    <description>SOC Lab excepción 100020 (T1003.001): taskhostw.exe (SYSTEM) abre lsass.exe con 0x1410 desde DeviceDirectoryClient.dll y dxdiagn.dll.</description>
+  </rule>
+
+  <!-- 100021 — Excepción sobre la regla nativa 92900: svchost.exe con 0x101000.
+       Evidencia: 2 eventos en H (registros 4162 y 4236, 2026-11-30 23:49:09Z y
+       23:49:55Z) y 4 en V (el primero, registro 3886, 2026-12-03 03:14:28Z). Todos
+       alertaron en vivo con 92900 (nivel 12), la pila pasa por tokenbroker.dll.
+       Causa raíz: 92900 busca (0x1010|0x40) sin ancla final y coincide por prefijo con
+       0x101000 (SYNCHRONIZE más PROCESS_QUERY_LIMITED_INFORMATION), que no incluye
+       VM_READ (0x10) ni DUP_HANDLE (0x40) y no permite leer la memoria de LSASS.
+       Orden de evaluación: 100002 (nivel 14) se evalúa antes que 92900 (nivel 12), así
+       que un svchost.exe con 0x1010 o 0x1410 sigue alertando con 100002 sin pasar por
+       esta regla.
+       Padres: 92900 (flujo en vivo) y 100011 (puente de wazuh-logtest), igual que
+       100001 a 100004: el puente no coincide nunca con eventos de EventChannel, solo
+       hace que la prueba con el CLI muestre la excepción en lugar del puente.
+       Condiciones: ruta anclada C:\Windows\System32\svchost.exe, SYSTEM, destino
+       anclado, máscara exacta 0x101000 y todos los marcos de la pila bajo C:\Windows.
+       Riesgo residual: sin pérdida de detección de volcado, porque la máscara anclada
+       no concede lectura de memoria; solo se silencia una alerta de reconocimiento. -->
+  <rule id="100021" level="0">
+    <if_sid>92900, 100011</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+svchost\.exe$</field>
+    <field name="win.eventdata.sourceUser" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">^0x101000$</field>
+    <field name="win.eventdata.callTrace" type="pcre2">(?i)^(?:C:\\+Windows\\+[^|+]+\+[0-9a-f]+(?:\(wow64\))?(?:\||$))+$</field>
+    <options>no_full_log</options>
+    <description>SOC Lab excepción 100021: falso positivo de la regla nativa 92900 por coincidencia de prefijo con GrantedAccess 0x101000 desde svchost.exe (sin permiso de lectura de memoria).</description>
   </rule>
 
 </group>
