@@ -1,0 +1,7 @@
+# Motor de triaje SOC (Fase 6). Versiones exactas para una instalación reproducible.
+# Ejecución
+requests==2.34.2
+python-dotenv==1.2.4
+# Calidad (el CI las instala sin versión antes que este archivo; aquí se fijan)
+pytest==9.2.0
+ruff==0.17.6

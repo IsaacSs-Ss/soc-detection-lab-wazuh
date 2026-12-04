@@ -1,0 +1,28 @@
+# Configuración de ruff del motor de triaje SOC (Fase 6).
+# `ruff check automation/` aplica este archivo a todo lo que hay bajo `automation/`.
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = [
+    "E",    # pycodestyle (errores)
+    "W",    # pycodestyle (avisos)
+    "F",    # pyflakes
+    "I",    # orden de imports
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "C4",   # comprensiones
+    "PT",   # estilo de pytest
+    "RUF",  # reglas propias de ruff
+    "S",    # flake8-bandit (seguridad)
+    "N",    # nombres (pep8-naming)
+    "T20",  # sin print() olvidados
+    "RET",  # returns
+    "PIE",  # misceláneos
+]
+
+[lint.per-file-ignores]
+# En las pruebas se usan assert, "0.0.0.0", claves de API ficticias y un generador
+# pseudoaleatorio con semilla fija a propósito.
+"tests/**" = ["S101", "S104", "S105", "S106", "S108", "S311"]
