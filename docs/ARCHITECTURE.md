@@ -36,7 +36,7 @@ flowchart TB
     WazuhDash -->|"9200/TCP (OpenSearch TLS)"| WazuhIdx
     WazuhDash -->|"55000/TCP (Wazuh REST API)"| WazuhMgr
     AnalystBrowser -->|"443/TCP HTTPS (127.0.0.1)"| WazuhDash
-    PythonSOAR -->|"55000/TCP o alerts.json"| WazuhMgr
+    PythonSOAR -->|"Lectura de alerts.json / .gz / stdin"| WazuhMgr
     PythonSOAR -->|"443/TCP Saliente (IPs públicas únicamente)"| CTI
 ```
 
@@ -56,7 +56,7 @@ flowchart TB
 | :--- | :--- | :--- | :--- |
 | **Wazuh Manager (Eventos)** | `1514 / TCP` | `${WAZUH_AGENT_BIND_IP}` (*Host-Only*) | Canal cifrado continuo por donde los agentes envían telemetría (Sysmon, Security, Auditd). Inaccesible desde la red Wi-Fi. |
 | **Wazuh Manager (Authd)** | `1515 / TCP` | `${WAZUH_AGENT_BIND_IP}` (*Host-Only*) | Servicio de registro inicial para emitir claves simétricas/certificados únicos a los agentes autorizados. |
-| **Wazuh Server REST API** | `55000 / TCP` | `127.0.0.1` (*Loopback*) | Consulta programática de alertas y estado de agentes desde el motor de triaje en Python. Bloqueado fuera del host. |
+| **Wazuh Server REST API** | `55000 / TCP` | `127.0.0.1` (*Loopback*) | Gestión del clúster y consulta de estado de agentes desde Wazuh Dashboard (`wazuh-wui`); bloqueado fuera del host (véase ADR-06). |
 | **Wazuh Indexer** | `9200 / TCP` | `127.0.0.1` (*Loopback*) | API REST de OpenSearch protegida con TLS y hashes `bcrypt` personalizados. |
 | **Wazuh Dashboard** | `443 / TCP` (`-> 5601`) | `127.0.0.1` (*Loopback*) | Consola web HTTPS para monitoreo, *Threat Hunting* y visualización de cobertura MITRE ATT&CK. |
 | **Endpoint Linux (`sshd`)** | `22 / TCP` (*Interno*) | *Ninguna* (`soc_internal_net` exclusivo) | Servidor OpenSSH endurecido sin mapeo `ports:` al host y con cuentas bloqueadas para emulación interna `T1110.001`. |
@@ -87,6 +87,11 @@ flowchart TB
   2. **Respaldo en espacio de usuario (`libsoc_execve_audit.so` + `soc_auditd_relay.py`):** En contenedores aislados fuera de `init_pid_ns`, habilita automáticamente vía `/etc/ld.so.preload` una biblioteca compartida que intercepta la carga de binarios ELF enlazados dinámicamente (`bash`, `sshd`, `python`, `sudo`, utilidades del sistema) y remite los metadatos por socket UNIX local (`AF_UNIX` `SOCK_DGRAM`) a `soc_auditd_relay.py`, el cual escribe eventos estructurados (`SYSCALL 59`, `EXECVE`, `CWD`, `PATH`, `EOE`) en `/var/log/audit/audit.log` (`0600`) compatibles con `wazuh-logcollector` (`<log_format>audit</log_format>`) y el decodificador oficial `auditd` de Wazuh.
   3. **Límites técnicos (*Trade-offs*):** En esta capa de espacio de usuario, los registros `a0–a3` del bloque `SYSCALL` son marcadores sintéticos emitidos por el relé, los binarios compilados estáticamente o las invocaciones directas a `syscall(SYS_execve)` omiten `libc`/el cargador dinámico, y un atacante que ya haya escalado a `root` dentro del contenedor podría alterar `/etc/ld.so.preload`. Por esta razón, en entornos de producción sobre servidores Linux dedicados se emplea `kauditd` o sondas `eBPF`/`LSM` ejecutándose desde `init_pid_ns`.
 * **Filtrado inteligente en origen en Windows (`sysmon-config.xml`):** En el endpoint Windows aislado en `VMnet1` (*Host-Only* sin salida a Internet), se establece `<CheckRevocation>false</CheckRevocation>` para impedir bloqueos o latencia por intentos fallidos de verificación CRL/OCSP hacia servidores externos, se silencian explícitamente los canales fuera de alcance (ej. `ProcessTerminate` ID 5) y se evita sobre-excluir procesos del sistema sobre `lsass.exe` (`Event ID 10`) para medir una línea base realista en el SIEM y aplicar excepciones quirúrgicas auditables durante la Fase 5.
+
+### ADR-06: Arquitectura del Motor Python SOAR (Ingesta Directa, Filtro OPSEC y Resiliencia CTI)
+* **Ingesta directa de alertas (`alerts.json`, `.gz` y `stdin`):** La especificación OpenAPI de la API REST de **Wazuh Server v4.9.2** (`55000/TCP`) administra agentes, reglas y estado del clúster, pero no expone un endpoint `/alerts` (las alertas generadas por `analysisd` residen en `/var/ossec/logs/alerts/alerts.json`, sus rotaciones `.gz` y los índices de OpenSearch). Por ello, `automation/triage_engine` ingiere directamente archivos `alerts.json` (JSONL o arreglo JSON), rotados `.gz` o flujo `stdin` en solo lectura, omitiendo líneas truncadas o corruptas sin interrumpir el procesamiento del lote.
+* **Descarte OPSEC de direcciones no globales (`ipaddress`):** Antes de abrir cualquier conexión saliente hacia **AbuseIPDB** o **VirusTotal**, el motor valida cada candidato con la biblioteca estándar `ipaddress` y filtra toda dirección no global (`RFC 1918`, loopback, *link-local*, CGNAT `100.64.0.0/10`, multicast y rangos de documentación o reservados). Únicamente se consultan IPs públicas enrutables y hashes `SHA-256`; jamás se envían nombres de equipo, cuentas locales, rutas ni líneas de comando.
+* **Caché SQLite con TTL y degradación controlada:** Los veredictos válidos se persisten en una caché local SQLite con expiración configurable (`CTI_CACHE_TTL_HOURS`, 24 h por defecto) para proteger las cuotas de API; los errores nunca se cachean. Ante ausencia de claves API, ejecución con `--offline`, respuestas `HTTP 401/403`, límites de tasa (`HTTP 429`) o *timeouts* de red, el cliente aplica reintentos acotados con *backoff*, activa un disyuntor (*circuit breaker*) por proveedor y completa la emisión de expedientes Markdown/JSON etiquetando los indicadores afectados como `no verificados`.
 
 ---
 
